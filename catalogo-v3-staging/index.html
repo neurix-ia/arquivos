@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<!-- DEV-587 catalogo novo (PDF Canva 08/12/2026), base catalogo-v1. Images: img/. -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>[STAGING] Catálogo Thamy Festas 2026</title>
+<style>
+  :root {
+    --laranja: #ff6a1a;
+    --laranja-escuro: #e8590c;
+    --creme: #fff8f0;
+    --texto: #2b2320;
+    --largura-max: 480px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    padding: 0;
+    background: #e7e1d8;
+    color: var(--texto);
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+  #app {
+    max-width: var(--largura-max);
+    margin: 0 auto;
+    background: var(--creme);
+    min-height: 100vh;
+    box-shadow: 0 0 40px rgba(0,0,0,.12);
+  }
+  #topo {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: linear-gradient(135deg, var(--laranja), var(--laranja-escuro));
+    box-shadow: 0 2px 10px rgba(0,0,0,.15);
+  }
+  #topo h1 {
+    margin: 0;
+    padding: 12px 16px 8px;
+    color: #fff;
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: .2px;
+    text-align: center;
+  }
+  #topo h1 span { opacity: .85; font-weight: 500; font-size: 13px; display: block; margin-top: 2px; }
+  #menu {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding: 0 12px 12px;
+    scrollbar-width: none;
+  }
+  #menu::-webkit-scrollbar { display: none; }
+  .pill {
+    flex: 0 0 auto;
+    background: rgba(255,255,255,.16);
+    color: #fff;
+    border: 1px solid rgba(255,255,255,.35);
+    border-radius: 999px;
+    padding: 7px 14px;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    text-decoration: none;
+    transition: background .15s ease, transform .1s ease;
+  }
+  .pill:active { transform: scale(.96); }
+  .pill.ativo { background: #fff; color: var(--laranja-escuro); }
+  .pill.sub { background: rgba(255,255,255,.08); font-weight: 500; font-size: 12px; padding: 6px 12px; }
+  .separador-menu { flex: 0 0 auto; width: 1px; background: rgba(255,255,255,.3); margin: 4px 2px; }
+  .secao { scroll-margin-top: 96px; }
+  .page-img { display: block; width: 100%; height: auto; aspect-ratio: 1000 / 1778; }
+
+  /* ---- areas clicaveis invisiveis em cima da foto de cada brinquedo ---- */
+  .pagina-wrap { position: relative; }
+  .hotspot {
+    position: absolute;
+    display: block;
+    background: rgba(255,255,255,0);
+    -webkit-tap-highlight-color: rgba(255,106,26,.25);
+    transition: background .15s ease;
+  }
+  .hotspot:active { background: rgba(255,106,26,.18); }
+  @media (hover: hover) {
+    .hotspot:hover { background: rgba(255,106,26,.10); }
+  }
+
+  #rodape {
+    background: #2b2320;
+    color: #fff2e6;
+    text-align: center;
+    padding: 28px 16px 36px;
+    font-size: 13px;
+    line-height: 1.7;
+  }
+  #rodape a { color: #ffb27a; text-decoration: none; font-weight: 600; }
+  #voltar-topo {
+    position: fixed;
+    right: max(14px, calc(50vw - (var(--largura-max) / 2) + 14px));
+    bottom: 14px;
+    z-index: 20;
+    background: var(--laranja-escuro);
+    color: #fff;
+    border-radius: 50%;
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    font-size: 18px;
+    box-shadow: 0 3px 10px rgba(0,0,0,.3);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .2s ease;
+  }
+  #voltar-topo.visivel { opacity: 1; pointer-events: auto; }
+
+  /* ---- carrinho (DEV-587, staging) ---- */
+  @keyframes piscar { 0%,100% { transform: scale(1); box-shadow: 0 4px 14px rgba(120,160,0,.45);} 50% { transform: scale(1.04); box-shadow: 0 0 0 7px rgba(190,230,40,.35), 0 4px 18px rgba(120,160,0,.6);} }
+  .barra-fixa { position: fixed; left: 50%; transform: translateX(-50%); bottom: 0; width: 100%; max-width: var(--largura-max); z-index: 30; padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); }
+  #cotar-btn { display: block; width: 100%; border: 0; border-radius: 14px; padding: 14px 12px; font-size: 16px; font-weight: 800; color: #1d2a00; background: linear-gradient(135deg, #d4f53c, #a6d81e); animation: piscar 1.4s ease-in-out infinite; cursor: pointer; font-family: inherit; }
+  #cotar-btn small { display: block; font-weight: 600; font-size: 12px; opacity: .85; margin-top: 2px; }
+  #carrinho-barra { background: #2b2320; color: #fff; border-radius: 16px 16px 0 0; box-shadow: 0 -4px 18px rgba(0,0,0,.25); display: none; }
+  body.modo-carrinho #carrinho-barra { display: block; }
+  body.modo-carrinho #cotar-wrap { display: none; }
+  #carrinho-barra .aviso { font-size: 13px; text-align: center; margin: 0 0 8px; color: #ffd7bd; }
+  #carrinho-barra .linha { display: flex; gap: 8px; align-items: stretch; }
+  #carrinho-barra button, #carrinho-barra a.btn { border: 0; border-radius: 12px; font-family: inherit; font-size: 15px; font-weight: 700; padding: 12px; cursor: pointer; text-decoration: none; text-align: center; }
+  #sair-carrinho { background: #4a3d38; color: #fff; flex: 0 0 auto; }
+  #ver-carrinho { flex: 1; background: #25d366; color: #fff; }
+  #ver-carrinho[disabled] { background: #6b5f5a; color: #cfc5c0; cursor: default; }
+  body.modo-carrinho .hotspot { outline: 2px dashed rgba(232,89,12,.75); outline-offset: -4px; border-radius: 10px; background: rgba(255,255,255,.08); }
+  body.modo-carrinho .hotspot::after { content: ''; position: absolute; top: 6px; right: 6px; width: 26px; height: 26px; border-radius: 50%; background: #fff; border: 2px solid #e8590c; box-shadow: 0 1px 4px rgba(0,0,0,.3); }
+  body.modo-carrinho .hotspot.no-carrinho { background: rgba(255,106,26,.22); outline-style: solid; }
+  body.modo-carrinho .hotspot.no-carrinho::after { content: '✓'; background: #e8590c; color: #fff; font-weight: 900; font-size: 16px; line-height: 22px; text-align: center; }
+  body.modo-carrinho #voltar-topo { bottom: 120px; }
+  #voltar-topo { bottom: 84px; }
+  #carrinho-toast { position: fixed; left: 50%; transform: translateX(-50%); top: 110px; z-index: 40; background: #2b2320; color: #fff; padding: 10px 16px; border-radius: 12px; font-size: 14px; box-shadow: 0 4px 16px rgba(0,0,0,.3); opacity: 0; pointer-events: none; transition: opacity .2s; max-width: 90vw; text-align: center; }
+  #carrinho-toast.visivel { opacity: 1; }
+  #carrinho-folha { position: fixed; inset: 0; z-index: 50; background: rgba(0,0,0,.45); display: none; align-items: flex-end; justify-content: center; }
+  #carrinho-folha.aberta { display: flex; }
+  #carrinho-folha .caixa { background: #fff8f0; width: 100%; max-width: var(--largura-max); border-radius: 18px 18px 0 0; padding: 16px 16px calc(16px + env(safe-area-inset-bottom)); max-height: 80vh; overflow-y: auto; }
+  #carrinho-folha h2 { margin: 0 0 4px; font-size: 18px; }
+  #carrinho-folha p { margin: 0 0 12px; font-size: 13px; color: #6b5f5a; }
+  #carrinho-lista { list-style: none; margin: 0 0 14px; padding: 0; }
+  #carrinho-lista li { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 0; border-bottom: 1px solid #f0e2d4; font-size: 15px; }
+  #carrinho-lista li span small { color: #8a7d77; }
+  #carrinho-lista button { border: 0; background: #f3e4d6; color: #b4400a; border-radius: 10px; padding: 6px 10px; font-weight: 700; cursor: pointer; font-family: inherit; }
+  #enviar-whats { display: block; text-align: center; background: #25d366; color: #fff; text-decoration: none; font-weight: 800; font-size: 16px; padding: 14px; border-radius: 14px; }
+  #fechar-folha { display: block; width: 100%; margin-top: 8px; background: transparent; border: 0; color: #6b5f5a; font-size: 14px; padding: 10px; cursor: pointer; font-family: inherit; }
+  main { padding-bottom: 8px; }
+  #rodape { padding-bottom: 120px; }
+</style>
+</head>
+<body>
+<!-- STAGING DEV-587: destino fixo 554184483455 (bot de staging). Nao usar em producao. -->
+
+<div id="app">
+<header id="topo">
+  <h1>Catálogo Thamy Festas <span>toque num grupo pra ir direto na página, ou no brinquedo pra já consultar no WhatsApp 🎈</span></h1>
+  <nav id="menu">
+    <a class="pill" href="#mini-inflaveis" data-anchor="mini-inflaveis">Mini Infláveis</a>
+    <a class="pill" href="#tobogas" data-anchor="tobogas">Tobogãs</a>
+    <a class="pill" href="#castelos" data-anchor="castelos">Castelos</a>
+    <a class="pill" href="#tobogas-piscina" data-anchor="tobogas-piscina">Tobogãs c/ Piscina</a>
+    <a class="pill" href="#meninas" data-anchor="meninas">Para as Meninas</a>
+    <span class="separador-menu"></span>
+    <a class="pill sub" href="#personalizado-mickey" data-anchor="personalizado-mickey">Mickey</a>
+    <a class="pill sub" href="#personalizado-patrulha" data-anchor="personalizado-patrulha">Patrulha Canina</a>
+    <a class="pill sub" href="#personalizado-dino" data-anchor="personalizado-dino">Dinossauros</a>
+    <a class="pill sub" href="#personalizado-aranha" data-anchor="personalizado-aranha">Homem-Aranha</a>
+    <a class="pill sub" href="#personalizado-safari" data-anchor="personalizado-safari">Safari</a>
+    <a class="pill sub" href="#personalizado-pirata" data-anchor="personalizado-pirata">Fundo do Mar</a>
+    <a class="pill sub" href="#personalizado-carros" data-anchor="personalizado-carros">Carros</a>
+    <a class="pill sub" href="#personalizado-sonic" data-anchor="personalizado-sonic">Sonic</a>
+    <a class="pill sub" href="#personalizado-batman" data-anchor="personalizado-batman">Batman</a>
+    <a class="pill sub" href="#personalizado-circo" data-anchor="personalizado-circo">Circo</a>
+    <a class="pill sub" href="#personalizado-toy-story" data-anchor="personalizado-toy-story">Toy Story</a>
+    <a class="pill sub" href="#personalizado-fazenda" data-anchor="personalizado-fazenda">Fazendinha</a>
+    <a class="pill sub" href="#personalizado-tigre" data-anchor="personalizado-tigre">Tigre</a>
+    <span class="separador-menu"></span>
+    <a class="pill" href="#multi-atividades" data-anchor="multi-atividades">Multi Atividades</a>
+    <a class="pill" href="#circuito" data-anchor="circuito">Circuito Inflável</a>
+    <a class="pill" href="#mecanicos" data-anchor="mecanicos">Mecânicos</a>
+    <a class="pill" href="#esportivos" data-anchor="esportivos">Esportivos</a>
+    <a class="pill" href="#aquaticos" data-anchor="aquaticos">Aquáticos</a>
+    <a class="pill" href="#futebol-sabao" data-anchor="futebol-sabao">Futebol de Sabão</a>
+    <a class="pill" href="#exclusivos" data-anchor="exclusivos">Brinquedos de Luxo</a>
+    <a class="pill" href="#jogos-mesa" data-anchor="jogos-mesa">Jogos de Mesa</a>
+    <a class="pill" href="#cama-elastica" data-anchor="cama-elastica">Cama Elástica</a>
+    <a class="pill" href="#piscina-bolinhas" data-anchor="piscina-bolinhas">Piscina de Bolinhas</a>
+    <a class="pill" href="#area-baby" data-anchor="area-baby">Área Baby</a>
+  </nav>
+</header>
+
+<main>
+  <img class="page-img" src="img/page-01.jpg" loading="eager" alt="Capa do catálogo Thamy Festas 2026">
+  <img class="page-img" src="img/page-02.jpg" loading="lazy" alt="Sobre a Thamy Festas">
+  <section id="mini-inflaveis" class="secao" data-pagina="3">
+    <div class="pagina-wrap">
+      <img class="page-img" src="img/page-03.jpg" loading="lazy" alt="Mini Infláveis - página 3">
+      <a class="hotspot" style="left:67.10%;top:29.74%;width:30.32%;height:21.58%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Mini%20Corrida%20de%20Obst%C3%A1culos%20%28COD623%29" target="_blank" rel="noopener" aria-label="Consultar Mini Corrida de Obstáculos no WhatsApp"></a>
+      <a class="hotspot" style="left:3.29%;top:29.63%;width:30.31%;height:21.58%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Mini%20Aventura%20%28COD262%29" target="_blank" rel="noopener" aria-label="Consultar Mini Aventura no WhatsApp"></a>
+      <a class="hotspot" style="left:35.05%;top:29.74%;width:30.31%;height:21.58%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Mini%20Kiddie%20Play%20%28COD306%29" target="_blank" rel="noopener" aria-label="Consultar Mini Kiddie Play no WhatsApp"></a>
+      <a class="hotspot" style="left:67.33%;top:52.37%;width:30.31%;height:21.58%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Piscina%20de%20Bolinhas%20Yupi%20%28COD264%29" target="_blank" rel="noopener" aria-label="Consultar Piscina de Bolinhas Yupi no WhatsApp"></a>
+      <a class="hotspot" style="left:3.25%;top:52.37%;width:30.35%;height:21.58%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Mini%20Aventura%203%20em%201%20%28COD278%29" target="_blank" rel="noopener" aria-label="Consultar Mini Aventura 3 em 1 no WhatsApp"></a>
+      <a class="hotspot" style="left:34.53%;top:52.73%;width:30.32%;height:21.59%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Mini%20Tobog%C3%A3%20%28COD254%29" target="_blank" rel="noopener" aria-label="Consultar Mini Tobogã no WhatsApp"></a>
+      <a class="hotspot" style="left:35.30%;top:75.00%;width:30.32%;height:21.58%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Mini%20Tobog%C3%A3%20c/%20Piscina%20de%20Bolinhas%20%28COD317%29" target="_blank" rel="noopener" aria-label="Consultar Mini Tobogã c/ Piscina de Bolinhas no WhatsApp"></a>
+      <a class="hotspot" style="left:3.19%;top:75.00%;width:30.31%;height:21.58%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Mini%20Tobopula%20%28COD755%29" target="_blank" rel="noopener" aria-label="Consultar Mini Tobopula no WhatsApp"></a>
+      <a class="hotspot" style="left:67.41%;top:75.00%;width:30.31%;height:21.58%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Play%20Baby%20%28COD229%29" target="_blank" rel="noopener" aria-label="Consultar Play Baby no WhatsApp"></a>
+    </div>
+  </section>
+
+  <section id="tobogas" class="secao" data-pagina="4">
+    <div class="pagina-wrap">
+      <img class="page-img" src="img/page-04.jpg" loading="lazy" alt="Tobogãs - página 4">
+      <a class="hotspot" style="left:66.52%;top:31.53%;width:30.17%;height:21.48%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Tobog%C3%A3%20Premium%20Thamy%20Festas%20%28COD192%29" target="_blank" rel="noopener" aria-label="Consultar Tobogã Premium Thamy Festas no WhatsApp"></a>
+      <a class="hotspot" style="left:2.97%;top:29.08%;width:30.17%;height:21.48%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Tobog%C3%A3%203%2C20%20%28COD260%29" target="_blank" rel="noopener" aria-label="Consultar Tobogã 3,20 no WhatsApp"></a>
+      <a class="hotspot" style="left:35.12%;top:31.67%;width:30.16%;height:21.48%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Tobog%C3%A3%20Casinha%20%28COD694%29" target="_blank" rel="noopener" aria-label="Consultar Tobogã Casinha no WhatsApp"></a>
+      <a class="hotspot" style="left:35.63%;top:53.97%;width:28.73%;height:21.48%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Tobog%C3%A3%20Mega%20Descida%20Dupla%20%28COD686%29" target="_blank" rel="noopener" aria-label="Consultar Tobogã Mega Descida Dupla no WhatsApp"></a>
+      <a class="hotspot" style="left:66.41%;top:53.97%;width:30.16%;height:21.48%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Tobog%C3%A3%203%2C60%20Thamy%20%28COD765%29" target="_blank" rel="noopener" aria-label="Consultar Tobogã 3,60 Thamy no WhatsApp"></a>
+      <a class="hotspot" style="left:2.85%;top:54.05%;width:30.17%;height:21.48%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Tobog%C3%A3%204%2C40%20%28COD520%29" target="_blank" rel="noopener" aria-label="Consultar Tobogã 4,40 no WhatsApp"></a>
+      <a class="hotspot" style="left:2.79%;top:76.46%;width:30.17%;height:21.48%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Tobog%C3%A3%20Casinha%20Super%20%28COD575%29" target="_blank" rel="noopener" aria-label="Consultar Tobogã Casinha Super no WhatsApp"></a>
+      <a class="hotspot" style="left:34.48%;top:76.62%;width:30.17%;height:21.48%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Tobog%C3%A3%20H%C3%ADper%20Duplo%20%28COD524%29" target="_blank" rel="noopener" aria-label="Consultar Tobogã Híper Duplo no WhatsApp"></a>
+      <a class="hotspot" style="left:66.52%;top:76.51%;width:30.17%;height:21.48%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Tobog%C3%A3%20Splash%20H%C3%ADper%20%28COD523%29" target="_blank" rel="noopener" aria-label="Consultar Tobogã Splash Híper no WhatsApp"></a>
+    </div>
+  </section>
+
+  <section id="castelos" class="secao" data-pagina="5">
+    <div class="pagina-wrap">
+      <img class="page-img" src="img/page-05.jpg" loading="lazy" alt="Castelos - página 5">
+      <a class="hotspot" style="left:3.94%;top:31.75%;width:29.88%;height:21.27%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Castelo%20c/%20Escorregador%20Premium%20%28COD233%29" target="_blank" rel="noopener" aria-label="Consultar Castelo c/ Escorregador Premium no WhatsApp"></a>
+      <a class="hotspot" style="left:67.17%;top:31.75%;width:29.88%;height:21.27%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Pula%20Pula%20Aventura%20Thamy%20Festas%20%28COD199%29" target="_blank" rel="noopener" aria-label="Consultar Pula Pula Aventura Thamy Festas no WhatsApp"></a>
+      <a class="hotspot" style="left:34.70%;top:32.12%;width:29.88%;height:21.27%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Pula%20Pula%20Aventura%20%28COD39%29" target="_blank" rel="noopener" aria-label="Consultar Pula Pula Aventura no WhatsApp"></a>
+      <a class="hotspot" style="left:3.79%;top:54.10%;width:29.88%;height:21.27%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Roda%20Gigante%20Infl%C3%A1vel%20%28COD197%29" target="_blank" rel="noopener" aria-label="Consultar Roda Gigante Inflável no WhatsApp"></a>
+      <a class="hotspot" style="left:66.68%;top:54.48%;width:29.87%;height:21.27%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Castelinho%20Baby%20%28COD674%29" target="_blank" rel="noopener" aria-label="Consultar Castelinho Baby no WhatsApp"></a>
+      <a class="hotspot" style="left:35.15%;top:54.48%;width:29.88%;height:21.27%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Castel%C3%A3o%20Thamy%20Festas%20%28COD309%29" target="_blank" rel="noopener" aria-label="Consultar Castelão Thamy Festas no WhatsApp"></a>
+      <a class="hotspot" style="left:3.89%;top:76.40%;width:29.88%;height:21.27%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Castelo%20de%20Bolinhas%20%28COD253%29" target="_blank" rel="noopener" aria-label="Consultar Castelo de Bolinhas no WhatsApp"></a>
+      <a class="hotspot" style="left:35.38%;top:76.40%;width:29.88%;height:21.27%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Pula%20Pula%203%20Metros%20%28COD42%29" target="_blank" rel="noopener" aria-label="Consultar Pula Pula 3 Metros no WhatsApp"></a>
+      <a class="hotspot" style="left:66.99%;top:76.35%;width:29.56%;height:21.04%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Disco%20Play%20%28COD169%29" target="_blank" rel="noopener" aria-label="Consultar Disco Play no WhatsApp"></a>
+    </div>
+  </section>
+
+  <section class="secao-cont" data-pagina="6">
+    <div class="pagina-wrap">
+      <img class="page-img" src="img/page-06.jpg" loading="lazy" alt="Castelos - página 6">
+      <a class="hotspot" style="left:34.36%;top:31.24%;width:30.54%;height:21.52%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Tobog%C3%A3%20Mega%20Construtor%20%28COD681%29" target="_blank" rel="noopener" aria-label="Consultar Tobogã Mega Construtor no WhatsApp"></a>
+      <a class="hotspot" style="left:2.33%;top:31.24%;width:30.54%;height:21.52%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Tobog%C3%A3%20Mega%20%28COD52%29" target="_blank" rel="noopener" aria-label="Consultar Tobogã Mega no WhatsApp"></a>
+      <a class="hotspot" style="left:66.53%;top:31.06%;width:30.53%;height:21.74%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Tobog%C3%A3%20Queda%20Livre%20%28COD191%29" target="_blank" rel="noopener" aria-label="Consultar Tobogã Queda Livre no WhatsApp"></a>
+    </div>
+  </section>
+
+  <section id="tobogas-piscina" class="secao" data-pagina="7">
+    <div class="pagina-wrap">
+      <img class="page-img" src="img/page-07.jpg" loading="lazy" alt="Tobogãs c/ Piscina - página 7">
+      <a class="hotspot" style="left:50.00%;top:37.11%;width:34.73%;height:24.48%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Tobog%C3%A3%20Super%20Descida%20Dupla%20%28COD196%29" target="_blank" rel="noopener" aria-label="Consultar Tobogã Super Descida Dupla no WhatsApp"></a>
+      <a class="hotspot" style="left:12.90%;top:63.12%;width:34.87%;height:24.82%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Tobog%C3%A3%20com%20Piscina%20de%20Bolinhas%20%28COD48%29" target="_blank" rel="noopener" aria-label="Consultar Tobogã com Piscina de Bolinhas no WhatsApp"></a>
+      <a class="hotspot" style="left:50.00%;top:63.12%;width:34.87%;height:24.82%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Tobog%C3%A3%20Premium%20com%20Piscina%20de%20Bolinhas%20%28COD222%29" target="_blank" rel="noopener" aria-label="Consultar Tobogã Premium com Piscina de Bolinhas no WhatsApp"></a>
+    </div>
+  </section>
+
+  <section id="meninas" class="secao" data-pagina="8">
+    <div class="pagina-wrap">
+      <img class="page-img" src="img/page-08.jpg" loading="lazy" alt="Para as Meninas - página 8">
+      <a class="hotspot" style="left:35.15%;top:30.72%;width:30.39%;height:21.63%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Mini%20Kiddie%20Play%20Cora%C3%A7%C3%A3o%20%28COD306%29" target="_blank" rel="noopener" aria-label="Consultar Mini Kiddie Play Coração no WhatsApp"></a>
+      <a class="hotspot" style="left:2.77%;top:31.08%;width:30.38%;height:21.63%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Mini%20Aventura%20Cora%C3%A7%C3%A3o%20%28COD265%29" target="_blank" rel="noopener" aria-label="Consultar Mini Aventura Coração no WhatsApp"></a>
+      <a class="hotspot" style="left:67.19%;top:30.66%;width:30.39%;height:21.64%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Pula%20Pula%20Aventura%20Rosa%20e%20Azul%20%28COD182%29" target="_blank" rel="noopener" aria-label="Consultar Pula Pula Aventura Rosa e Azul no WhatsApp"></a>
+      <a class="hotspot" style="left:66.73%;top:53.76%;width:30.39%;height:21.63%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Cubo%20M%C3%A1gico%203%20em%201%20%28COD559%29" target="_blank" rel="noopener" aria-label="Consultar Cubo Mágico 3 em 1 no WhatsApp"></a>
+      <a class="hotspot" style="left:36.16%;top:53.41%;width:30.38%;height:21.63%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Multi%20Play%20Cora%C3%A7%C3%A3o%20%28COD538%29" target="_blank" rel="noopener" aria-label="Consultar Multi Play Coração no WhatsApp"></a>
+      <a class="hotspot" style="left:3.01%;top:53.34%;width:29.99%;height:21.64%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Castel%C3%A3o%20Rosa%20%28COD319%29" target="_blank" rel="noopener" aria-label="Consultar Castelão Rosa no WhatsApp"></a>
+      <a class="hotspot" style="left:35.15%;top:75.75%;width:30.39%;height:21.63%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Mini%20Tobog%C3%A3%20c/%20Piscina%20de%20Bolinhas%20Rosa%20%28COD317%29" target="_blank" rel="noopener" aria-label="Consultar Mini Tobogã c/ Piscina de Bolinhas Rosa no WhatsApp"></a>
+      <a class="hotspot" style="left:67.19%;top:75.80%;width:30.39%;height:21.64%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Tobog%C3%A3%203%2C20%20Cora%C3%A7%C3%A3o%20%28COD750%29" target="_blank" rel="noopener" aria-label="Consultar Tobogã 3,20 Coração no WhatsApp"></a>
+      <a class="hotspot" style="left:3.01%;top:75.80%;width:29.77%;height:21.64%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Mini%20Tobog%C3%A3%20%28COD254%29" target="_blank" rel="noopener" aria-label="Consultar Mini Tobogã no WhatsApp"></a>
+    </div>
+  </section>
+
+  <section class="secao-cont" data-pagina="9">
+    <div class="pagina-wrap">
+      <img class="page-img" src="img/page-09.jpg" loading="lazy" alt="Para as Meninas - página 9">
+      <a class="hotspot" style="left:36.23%;top:11.31%;width:28.72%;height:20.46%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Tobog%C3%A3%20Uni-Duni-T%C3%AA%20Cora%C3%A7%C3%A3o%20%28COD252%29" target="_blank" rel="noopener" aria-label="Consultar Tobogã Uni-Duni-Tê Coração no WhatsApp"></a>
+      <a class="hotspot" style="left:66.57%;top:11.44%;width:28.72%;height:20.45%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Tobog%C3%A3%20Descida%20Dupla%20Cora%C3%A7%C3%A3o%20%28COD761%29" target="_blank" rel="noopener" aria-label="Consultar Tobogã Descida Dupla Coração no WhatsApp"></a>
+      <a class="hotspot" style="left:5.23%;top:11.47%;width:28.73%;height:20.46%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Tobog%C3%A3%20Casinha%20Cora%C3%A7%C3%A3o%20%28COD645%29" target="_blank" rel="noopener" aria-label="Consultar Tobogã Casinha Coração no WhatsApp"></a>
+      <a class="hotspot" style="left:4.66%;top:33.66%;width:28.72%;height:20.45%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Piscina%20de%20Bolinhas%20Rosa%20%28COD95%29" target="_blank" rel="noopener" aria-label="Consultar Piscina de Bolinhas Rosa no WhatsApp"></a>
+      <a class="hotspot" style="left:66.16%;top:33.08%;width:28.72%;height:20.45%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Tobog%C3%A3%20Frozen%20Grande%20%28COD293%29" target="_blank" rel="noopener" aria-label="Consultar Tobogã Frozen Grande no WhatsApp"></a>
+      <a class="hotspot" style="left:35.51%;top:33.08%;width:28.73%;height:20.45%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Multi%20Play%20Frozen%20%28COD649%29" target="_blank" rel="noopener" aria-label="Consultar Multi Play Frozen no WhatsApp"></a>
+      <a class="hotspot" style="left:35.37%;top:56.04%;width:28.72%;height:20.45%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Combo%203%20em%201%20Unicornio%20%28COD226%29" target="_blank" rel="noopener" aria-label="Consultar Combo 3 em 1 Unicornio no WhatsApp"></a>
+      <a class="hotspot" style="left:4.21%;top:56.01%;width:29.01%;height:20.45%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Castelo%20Peppa%20Pig%20%28COD16%29" target="_blank" rel="noopener" aria-label="Consultar Castelo Peppa Pig no WhatsApp"></a>
+      <a class="hotspot" style="left:66.47%;top:55.95%;width:28.73%;height:20.45%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Multi%20Play%20Unicornio%20%28COD582%29" target="_blank" rel="noopener" aria-label="Consultar Multi Play Unicornio no WhatsApp"></a>
+      <a class="hotspot" style="left:35.19%;top:78.89%;width:28.73%;height:20.45%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Combo%203%20em%201%20Minnie%20%28COD535%29" target="_blank" rel="noopener" aria-label="Consultar Combo 3 em 1 Minnie no WhatsApp"></a>
+      <a class="hotspot" style="left:4.31%;top:78.89%;width:28.73%;height:20.45%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Piscina%20de%20Bolinhas%20Minnie%20%28COD248%29" target="_blank" rel="noopener" aria-label="Consultar Piscina de Bolinhas Minnie no WhatsApp"></a>
+      <a class="hotspot" style="left:66.03%;top:78.89%;width:28.72%;height:20.45%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Multi%20Play%20Minnie%20%28COD561%29" target="_blank" rel="noopener" aria-label="Consultar Multi Play Minnie no WhatsApp"></a>
+    </div>
+  </section>
+
+  <section class="secao-cont" data-pagina="10">
+    <div class="pagina-wrap">
+      <img class="page-img" src="img/page-10.jpg" loading="lazy" alt="Para as Meninas - página 10">
+      <a class="hotspot" style="left:4.83%;top:10.76%;width:28.72%;height:20.45%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Piscina%20de%20Bolinhas%20c/%20Escorregador%20Rosa%20%28COD95%29" target="_blank" rel="noopener" aria-label="Consultar Piscina de Bolinhas c/ Escorregador Rosa no WhatsApp"></a>
+      <a class="hotspot" style="left:65.20%;top:10.96%;width:28.72%;height:20.45%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Multi%20Play%20Princesas%20%28COD753%29" target="_blank" rel="noopener" aria-label="Consultar Multi Play Princesas no WhatsApp"></a>
+      <a class="hotspot" style="left:34.71%;top:10.87%;width:28.73%;height:20.45%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Castelo%20Encantado%20%28COD724%29" target="_blank" rel="noopener" aria-label="Consultar Castelo Encantado no WhatsApp"></a>
+      <a class="hotspot" style="left:34.60%;top:32.49%;width:28.73%;height:20.45%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Mega%20Play%20Stitch%20%28COD745%29" target="_blank" rel="noopener" aria-label="Consultar Mega Play Stitch no WhatsApp"></a>
+      <a class="hotspot" style="left:4.44%;top:32.47%;width:28.72%;height:20.45%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Encanto%20da%20Sereia%20%28COD540%29" target="_blank" rel="noopener" aria-label="Consultar Encanto da Sereia no WhatsApp"></a>
+      <a class="hotspot" style="left:65.36%;top:32.64%;width:28.72%;height:20.46%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Tobog%C3%A3%20Mega%20Jardim%20Encantado%20%28COD682%29" target="_blank" rel="noopener" aria-label="Consultar Tobogã Mega Jardim Encantado no WhatsApp"></a>
+      <a class="hotspot" style="left:65.36%;top:54.76%;width:28.72%;height:20.45%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Cama%20El%C3%A1stica%20Coberta%20Rosa%20%28COD181%29" target="_blank" rel="noopener" aria-label="Consultar Cama Elástica Coberta Rosa no WhatsApp"></a>
+      <a class="hotspot" style="left:3.99%;top:54.58%;width:28.73%;height:20.45%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Jardim%20Encantado%20%28COD541%29" target="_blank" rel="noopener" aria-label="Consultar Jardim Encantado no WhatsApp"></a>
+      <a class="hotspot" style="left:34.42%;top:54.58%;width:28.73%;height:20.45%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Kiddie%20Play%20Candy%20%28COD774%29" target="_blank" rel="noopener" aria-label="Consultar Kiddie Play Candy no WhatsApp"></a>
+      <a class="hotspot" style="left:4.17%;top:76.46%;width:28.73%;height:20.45%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Piscina%20de%20Bolinhas%20Rosa%20%28COD95%29" target="_blank" rel="noopener" aria-label="Consultar Piscina de Bolinhas Rosa no WhatsApp"></a>
+    </div>
+  </section>
+
+  <section id="personalizado-mickey" class="secao" data-pagina="11">
+    <div class="pagina-wrap">
+      <img class="page-img" src="img/page-11.jpg" loading="lazy" alt="Mickey - página 11">
+      <a class="hotspot" style="left:5.45%;top:29.59%;width:28.73%;height:20.45%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Piscina%20de%20Bolinhas%20Baby%20Mickey%20%28COD298%29" target="_blank" rel="noopener" aria-label="Consultar Piscina de Bolinhas Baby Mickey no WhatsApp"></a>
+      <a class="hotspot" style="left:66.15%;top:29.59%;width:28.43%;height:20.41%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Castelo%20do%20Mickey%20%28COD14%29" target="_blank" rel="noopener" aria-label="Consultar Castelo do Mickey no WhatsApp"></a>
+      <a class="hotspot" style="left:35.75%;top:29.60%;width:28.72%;height:20.45%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Piscina%20de%20Bolinhas%20Mickey%20%28COD273%29" target="_blank" rel="noopener" aria-label="Consultar Piscina de Bolinhas Mickey no WhatsApp"></a>
+      <a class="hotspot" style="left:5.11%;top:53.99%;width:28.72%;height:20.45%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Multi%20Play%20Mickey%20%28COD742%29" target="_blank" rel="noopener" aria-label="Consultar Multi Play Mickey no WhatsApp"></a>
+      <a class="hotspot" style="left:66.94%;top:53.59%;width:28.72%;height:20.45%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Clube%20do%20Mickey%20%28COD286%29" target="_blank" rel="noopener" aria-label="Consultar Clube do Mickey no WhatsApp"></a>
+      <a class="hotspot" style="left:35.51%;top:53.59%;width:28.72%;height:20.45%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Combo%203%20em%201%20Mickey%20%28COD294%29" target="_blank" rel="noopener" aria-label="Consultar Combo 3 em 1 Mickey no WhatsApp"></a>
+      <a class="hotspot" style="left:5.45%;top:77.58%;width:28.73%;height:20.45%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Piscina%20de%20Bolinhas%20Mickey%20%28COD273%29" target="_blank" rel="noopener" aria-label="Consultar Piscina de Bolinhas Mickey no WhatsApp"></a>
+      <a class="hotspot" style="left:35.51%;top:77.58%;width:28.72%;height:20.45%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Cama%20El%C3%A1stica%20Mickey%20%28COD69%29" target="_blank" rel="noopener" aria-label="Consultar Cama Elástica Mickey no WhatsApp"></a>
+    </div>
+  </section>
+
+  <section id="personalizado-patrulha" class="secao" data-pagina="12">
+    <div class="pagina-wrap">
+      <img class="page-img" src="img/page-12.jpg" loading="lazy" alt="Patrulha Canina - página 12">
+      <a class="hotspot" style="left:35.51%;top:29.76%;width:28.72%;height:20.45%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Clube%20da%20Patrulha%20Canina%20%28COD277%29" target="_blank" rel="noopener" aria-label="Consultar Clube da Patrulha Canina no WhatsApp"></a>
+      <a class="hotspot" style="left:4.93%;top:29.64%;width:28.72%;height:20.45%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Mini%20Aventura%20Patrulha%20Canina%20%28COD266%29" target="_blank" rel="noopener" aria-label="Consultar Mini Aventura Patrulha Canina no WhatsApp"></a>
+      <a class="hotspot" style="left:66.27%;top:29.64%;width:28.34%;height:20.57%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Combo%204%20em%201%20Patrulha%20Canina%20%28COD235%29" target="_blank" rel="noopener" aria-label="Consultar Combo 4 em 1 Patrulha Canina no WhatsApp"></a>
+      <a class="hotspot" style="left:5.52%;top:53.59%;width:28.14%;height:20.23%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Multi%20Play%20Patrulha%20Canina%20%28COD526%29" target="_blank" rel="noopener" aria-label="Consultar Multi Play Patrulha Canina no WhatsApp"></a>
+      <a class="hotspot" style="left:66.56%;top:53.39%;width:28.72%;height:20.45%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Bahia%20da%20Aventura%20%28COD550%29" target="_blank" rel="noopener" aria-label="Consultar Bahia da Aventura no WhatsApp"></a>
+      <a class="hotspot" style="left:35.51%;top:53.59%;width:28.72%;height:20.45%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Parquinho%20Patrulha%20Canina%20%28COD611%29" target="_blank" rel="noopener" aria-label="Consultar Parquinho Patrulha Canina no WhatsApp"></a>
+      <a class="hotspot" style="left:5.45%;top:77.63%;width:28.73%;height:20.45%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Pula%20Pula%20Patrulha%20Canina%20%28COD184%29" target="_blank" rel="noopener" aria-label="Consultar Pula Pula Patrulha Canina no WhatsApp"></a>
+    </div>
+  </section>
+
+  <section id="personalizado-dino" class="secao" data-pagina="13">
+    <div class="pagina-wrap">
+      <img class="page-img" src="img/page-13.jpg" loading="lazy" alt="Dinossauros - página 13">
+      <a class="hotspot" style="left:35.64%;top:29.76%;width:28.72%;height:20.45%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Multi%20Play%20Dino%20Azul%20%28COD629%29" target="_blank" rel="noopener" aria-label="Consultar Multi Play Dino Azul no WhatsApp"></a>
+      <a class="hotspot" style="left:5.75%;top:29.66%;width:28.02%;height:20.45%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Mini%20Kiddie%20Play%20T-Rex%20%28COD261%29" target="_blank" rel="noopener" aria-label="Consultar Mini Kiddie Play T-Rex no WhatsApp"></a>
+      <a class="hotspot" style="left:66.04%;top:29.66%;width:28.72%;height:20.55%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Dino%20Park%20%28COD616%29" target="_blank" rel="noopener" aria-label="Consultar Dino Park no WhatsApp"></a>
+      <a class="hotspot" style="left:66.14%;top:53.46%;width:28.73%;height:20.47%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Piscina%20de%20Bolinhas%20Dino%20%28COD301%29" target="_blank" rel="noopener" aria-label="Consultar Piscina de Bolinhas Dino no WhatsApp"></a>
+      <a class="hotspot" style="left:5.38%;top:53.46%;width:28.39%;height:20.46%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Parque%20dos%20Dinossauros%20%28COD32%29" target="_blank" rel="noopener" aria-label="Consultar Parque dos Dinossauros no WhatsApp"></a>
+      <a class="hotspot" style="left:35.64%;top:53.46%;width:28.72%;height:20.47%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20T-Rex%20%28COD240%29" target="_blank" rel="noopener" aria-label="Consultar T-Rex no WhatsApp"></a>
+      <a class="hotspot" style="left:5.22%;top:77.97%;width:28.73%;height:20.46%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Combo%203%20em%201%20Dino%20%28COD211%29" target="_blank" rel="noopener" aria-label="Consultar Combo 3 em 1 Dino no WhatsApp"></a>
+      <a class="hotspot" style="left:35.56%;top:77.47%;width:28.73%;height:20.45%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Monster%20Racer%20T-Rex%20%28COD679%29" target="_blank" rel="noopener" aria-label="Consultar Monster Racer T-Rex no WhatsApp"></a>
+      <a class="hotspot" style="left:65.89%;top:77.47%;width:28.72%;height:20.45%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Circuito%20T-Rex%20%28COD676%29" target="_blank" rel="noopener" aria-label="Consultar Circuito T-Rex no WhatsApp"></a>
+    </div>
+  </section>
+
+  <section id="personalizado-aranha" class="secao" data-pagina="14">
+    <div class="pagina-wrap">
+      <img class="page-img" src="img/page-14.jpg" loading="lazy" alt="Homem-Aranha - página 14">
+      <a class="hotspot" style="left:5.28%;top:29.70%;width:28.72%;height:20.45%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Mini%20Kiddie%20Play%20Homem%20Aranha%20%28COD612%29" target="_blank" rel="noopener" aria-label="Consultar Mini Kiddie Play Homem Aranha no WhatsApp"></a>
+      <a class="hotspot" style="left:66.29%;top:29.81%;width:28.42%;height:20.46%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Tobog%C3%A3%20Homem%20Aranha%20%28COD195%29" target="_blank" rel="noopener" aria-label="Consultar Tobogã Homem Aranha no WhatsApp"></a>
+      <a class="hotspot" style="left:35.31%;top:29.69%;width:28.73%;height:20.45%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Multi%20Atividades%20Homem%20Aranha%20%28COD618%29" target="_blank" rel="noopener" aria-label="Consultar Multi Atividades Homem Aranha no WhatsApp"></a>
+      <a class="hotspot" style="left:36.15%;top:53.92%;width:28.73%;height:20.45%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Tobog%C3%A3%20Super%20Avengers%20%28COD723%29" target="_blank" rel="noopener" aria-label="Consultar Tobogã Super Avengers no WhatsApp"></a>
+      <a class="hotspot" style="left:66.14%;top:53.57%;width:28.72%;height:20.45%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Piscina%20de%20Bolinhas%20Homem%20Aranha%20%28COD96%29" target="_blank" rel="noopener" aria-label="Consultar Piscina de Bolinhas Homem Aranha no WhatsApp"></a>
+      <a class="hotspot" style="left:5.33%;top:53.52%;width:28.73%;height:20.45%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Spider%20City%20%28COD693%29" target="_blank" rel="noopener" aria-label="Consultar Spider City no WhatsApp"></a>
+    </div>
+  </section>
+
+  <section id="personalizado-safari" class="secao" data-pagina="15">
+    <div class="pagina-wrap">
+      <img class="page-img" src="img/page-15.jpg" loading="lazy" alt="Safari - página 15">
+      <a class="hotspot" style="left:65.97%;top:29.82%;width:28.72%;height:20.46%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Aventura%20na%20%C3%81frica%20%28COD689%29" target="_blank" rel="noopener" aria-label="Consultar Aventura na África no WhatsApp"></a>
+      <a class="hotspot" style="left:34.91%;top:30.49%;width:28.42%;height:20.24%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Parquinho%20Safari%20%28COD525%29" target="_blank" rel="noopener" aria-label="Consultar Parquinho Safari no WhatsApp"></a>
+      <a class="hotspot" style="left:4.97%;top:29.89%;width:28.42%;height:20.24%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Adventure%20Safari%20%28COD284%29" target="_blank" rel="noopener" aria-label="Consultar Adventure Safari no WhatsApp"></a>
+      <a class="hotspot" style="left:66.15%;top:53.52%;width:28.42%;height:20.23%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Piscina%20de%20Bolinhas%20Le%C3%A3ozinho%20%28COD236%29" target="_blank" rel="noopener" aria-label="Consultar Piscina de Bolinhas Leãozinho no WhatsApp"></a>
+      <a class="hotspot" style="left:35.43%;top:53.46%;width:28.72%;height:20.45%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Piscina%20de%20Bolinhas%203%20em%201%20Le%C3%A3ozinho%20%28COD250%29" target="_blank" rel="noopener" aria-label="Consultar Piscina de Bolinhas 3 em 1 Leãozinho no WhatsApp"></a>
+      <a class="hotspot" style="left:5.26%;top:53.52%;width:28.42%;height:20.23%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Pula%20Pula%20Le%C3%A3ozinho%20%28COD295%29" target="_blank" rel="noopener" aria-label="Consultar Pula Pula Leãozinho no WhatsApp"></a>
+      <a class="hotspot" style="left:5.56%;top:77.53%;width:28.42%;height:20.24%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Combo%203%20em%201%20Rei%20Le%C3%A3o%20%28COD227%29" target="_blank" rel="noopener" aria-label="Consultar Combo 3 em 1 Rei Leão no WhatsApp"></a>
+      <a class="hotspot" style="left:36.18%;top:76.81%;width:28.42%;height:20.23%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Capi-Park%203%20em%201%20%28COD762%29" target="_blank" rel="noopener" aria-label="Consultar Capi-Park 3 em 1 no WhatsApp"></a>
+    </div>
+  </section>
+
+  <section id="personalizado-pirata" class="secao" data-pagina="16">
+    <div class="pagina-wrap">
+      <img class="page-img" src="img/page-16.jpg" loading="lazy" alt="Fundo do Mar - página 16">
+      <a class="hotspot" style="left:65.69%;top:30.27%;width:28.73%;height:20.46%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Aventura%20Pirata%20%28COD534%29" target="_blank" rel="noopener" aria-label="Consultar Aventura Pirata no WhatsApp"></a>
+      <a class="hotspot" style="left:5.41%;top:29.76%;width:28.72%;height:20.45%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Multi%20Play%20Festa%20no%20Mar%20%28COD622%29" target="_blank" rel="noopener" aria-label="Consultar Multi Play Festa no Mar no WhatsApp"></a>
+      <a class="hotspot" style="left:35.75%;top:29.71%;width:28.42%;height:20.24%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Toboshark%20%28COD619%29" target="_blank" rel="noopener" aria-label="Consultar Toboshark no WhatsApp"></a>
+      <a class="hotspot" style="left:65.97%;top:53.52%;width:28.73%;height:20.45%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Piscina%20de%20Bolinhas%20c/%20Escorregador%20Jacar%C3%A9%20%28COD38%29" target="_blank" rel="noopener" aria-label="Consultar Piscina de Bolinhas c/ Escorregador Jacaré no WhatsApp"></a>
+      <a class="hotspot" style="left:5.32%;top:53.52%;width:28.72%;height:20.45%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Tobog%C3%A3%20Barco%20Jolly%20Roger%20%28COD292%29" target="_blank" rel="noopener" aria-label="Consultar Tobogã Barco Jolly Roger no WhatsApp"></a>
+      <a class="hotspot" style="left:35.75%;top:53.52%;width:28.72%;height:20.45%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Tobog%C3%A3%20Barco%20Pirata%20%28COD45%29" target="_blank" rel="noopener" aria-label="Consultar Tobogã Barco Pirata no WhatsApp"></a>
+      <a class="hotspot" style="left:35.46%;top:77.25%;width:28.72%;height:20.45%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Kiddie%20Play%20Jacar%C3%A9%20%28COD194%29" target="_blank" rel="noopener" aria-label="Consultar Kiddie Play Jacaré no WhatsApp"></a>
+      <a class="hotspot" style="left:5.41%;top:77.25%;width:28.72%;height:20.45%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Tobog%C3%A3%20Jacar%C3%A9%20Pequeno%20%28COD54%29" target="_blank" rel="noopener" aria-label="Consultar Tobogã Jacaré Pequeno no WhatsApp"></a>
+      <a class="hotspot" style="left:65.88%;top:77.25%;width:28.72%;height:20.45%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Crocodilo%20Play%20%28COD189%29" target="_blank" rel="noopener" aria-label="Consultar Crocodilo Play no WhatsApp"></a>
+    </div>
+  </section>
+
+  <section id="personalizado-carros" class="secao" data-pagina="17">
+    <div class="pagina-wrap">
+      <img class="page-img" src="img/page-17.jpg" loading="lazy" alt="Carros - página 17">
+      <span id="personalizado-sonic" class="secao" style="position:absolute;left:0;top:70%;width:100%;height:30%;pointer-events:none"></span>
+      <a class="hotspot" style="left:5.28%;top:26.16%;width:28.72%;height:20.45%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Combo%204%20em%201%20Carros%20%28COD193%29" target="_blank" rel="noopener" aria-label="Consultar Combo 4 em 1 Carros no WhatsApp"></a>
+      <a class="hotspot" style="left:35.31%;top:26.15%;width:28.73%;height:20.45%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Pula%20Pula%20Aventura%20Carros%20%28COD39%29" target="_blank" rel="noopener" aria-label="Consultar Pula Pula Aventura Carros no WhatsApp"></a>
+      <a class="hotspot" style="left:66.29%;top:26.27%;width:28.42%;height:20.46%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Piscina%20de%20Bolinhas%20Carros%20%28COD95%29" target="_blank" rel="noopener" aria-label="Consultar Piscina de Bolinhas Carros no WhatsApp"></a>
+      <a class="hotspot" style="left:4.99%;top:78.73%;width:28.72%;height:20.45%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Multi%20Play%20Sonic%20%28COD532%29" target="_blank" rel="noopener" aria-label="Consultar Multi Play Sonic no WhatsApp"></a>
+    </div>
+  </section>
+
+  <section id="personalizado-batman" class="secao" data-pagina="18">
+    <div class="pagina-wrap">
+      <img class="page-img" src="img/page-18.jpg" loading="lazy" alt="Batman - página 18">
+      <a class="hotspot" style="left:65.87%;top:29.82%;width:28.72%;height:20.45%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Piscina%20de%20Bolinhas%20Batman%20%28COD93%29" target="_blank" rel="noopener" aria-label="Consultar Piscina de Bolinhas Batman no WhatsApp"></a>
+      <a class="hotspot" style="left:5.75%;top:29.76%;width:27.88%;height:20.45%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Bat%20Play%20%28COD311%29" target="_blank" rel="noopener" aria-label="Consultar Bat Play no WhatsApp"></a>
+      <a class="hotspot" style="left:35.64%;top:29.82%;width:28.72%;height:20.45%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Bat%20Caverna%20%28COD313%29" target="_blank" rel="noopener" aria-label="Consultar Bat Caverna no WhatsApp"></a>
+    </div>
+  </section>
+
+  <section id="personalizado-circo" class="secao" data-pagina="19">
+    <div class="pagina-wrap">
+      <img class="page-img" src="img/page-19.jpg" loading="lazy" alt="Circo - página 19">
+      <span id="personalizado-toy-story" class="secao" style="position:absolute;left:0;top:53%;width:100%;height:47%;pointer-events:none"></span>
+      <a class="hotspot" style="left:35.84%;top:30.07%;width:28.73%;height:20.45%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Combo%203%20em%201%20Palhacinho%20%28COD18%29" target="_blank" rel="noopener" aria-label="Consultar Combo 3 em 1 Palhacinho no WhatsApp"></a>
+      <a class="hotspot" style="left:4.41%;top:30.56%;width:28.73%;height:20.46%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Circuito%20Circo%20%28COD678%29" target="_blank" rel="noopener" aria-label="Consultar Circuito Circo no WhatsApp"></a>
+      <a class="hotspot" style="left:5.63%;top:77.40%;width:27.80%;height:20.45%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Multi%20Play%20Toy%20Story%20%28COD562%29" target="_blank" rel="noopener" aria-label="Consultar Multi Play Toy Story no WhatsApp"></a>
+      <a class="hotspot" style="left:35.69%;top:77.35%;width:28.72%;height:20.45%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Tobospace%20%28COD684%29" target="_blank" rel="noopener" aria-label="Consultar Tobospace no WhatsApp"></a>
+      <a class="hotspot" style="left:66.40%;top:77.40%;width:28.73%;height:20.45%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Tot%C3%B3bog%C3%A3%20%28COD188%29" target="_blank" rel="noopener" aria-label="Consultar Totóbogã no WhatsApp"></a>
+    </div>
+  </section>
+
+  <section id="personalizado-fazenda" class="secao" data-pagina="20">
+    <div class="pagina-wrap">
+      <img class="page-img" src="img/page-20.jpg" loading="lazy" alt="Fazendinha - página 20">
+      <span id="personalizado-tigre" class="secao" style="position:absolute;left:0;top:52%;width:100%;height:48%;pointer-events:none"></span>
+      <a class="hotspot" style="left:5.35%;top:29.66%;width:28.72%;height:20.45%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Parquinho%20Fazendinha%20%28COD551%29" target="_blank" rel="noopener" aria-label="Consultar Parquinho Fazendinha no WhatsApp"></a>
+      <a class="hotspot" style="left:66.15%;top:29.66%;width:28.73%;height:20.45%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Combo%203%20em%201%20Vaquinha%20%28COD321%29" target="_blank" rel="noopener" aria-label="Consultar Combo 3 em 1 Vaquinha no WhatsApp"></a>
+      <a class="hotspot" style="left:35.45%;top:29.71%;width:28.73%;height:20.45%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Mega%20Play%20Velho%20Oeste%20%28COD687%29" target="_blank" rel="noopener" aria-label="Consultar Mega Play Velho Oeste no WhatsApp"></a>
+      <a class="hotspot" style="left:4.07%;top:76.52%;width:28.72%;height:20.45%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Combo%203%20em%201%20Tigre%20%28COD539%29" target="_blank" rel="noopener" aria-label="Consultar Combo 3 em 1 Tigre no WhatsApp"></a>
+      <a class="hotspot" style="left:34.87%;top:76.00%;width:28.72%;height:20.45%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Piscina%20de%20Bolinhas%20Yupi%20Tigrinho%20%28COD297%29" target="_blank" rel="noopener" aria-label="Consultar Piscina de Bolinhas Yupi Tigrinho no WhatsApp"></a>
+    </div>
+  </section>
+
+  <section id="multi-atividades" class="secao" data-pagina="21">
+    <div class="pagina-wrap">
+      <img class="page-img" src="img/page-21.jpg" loading="lazy" alt="Multi Atividades - página 21">
+      <a class="hotspot" style="left:35.98%;top:30.07%;width:28.72%;height:20.45%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Kiddie%20Play%20Aventura%20%28COD316%29" target="_blank" rel="noopener" aria-label="Consultar Kiddie Play Aventura no WhatsApp"></a>
+      <a class="hotspot" style="left:66.18%;top:30.07%;width:28.73%;height:20.45%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Kiddie%20Play%20Lego%20%28COD744%29" target="_blank" rel="noopener" aria-label="Consultar Kiddie Play Lego no WhatsApp"></a>
+      <a class="hotspot" style="left:5.64%;top:30.07%;width:28.72%;height:20.45%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Kiddie%20Play%20Multi%20Atividades%20%28COD620%29" target="_blank" rel="noopener" aria-label="Consultar Kiddie Play Multi Atividades no WhatsApp"></a>
+      <a class="hotspot" style="left:35.58%;top:53.87%;width:28.73%;height:20.45%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Kiddie%20Play%20Parquinho%20%28COD307%29" target="_blank" rel="noopener" aria-label="Consultar Kiddie Play Parquinho no WhatsApp"></a>
+      <a class="hotspot" style="left:5.73%;top:52.98%;width:28.73%;height:20.76%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Kiddie%20Play%20Castelinho%20%28COD25%29" target="_blank" rel="noopener" aria-label="Consultar Kiddie Play Castelinho no WhatsApp"></a>
+      <a class="hotspot" style="left:66.40%;top:52.87%;width:28.72%;height:20.87%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Kiddie%20Play%20Thamy%20Festas%20%28COD221%29" target="_blank" rel="noopener" aria-label="Consultar Kiddie Play Thamy Festas no WhatsApp"></a>
+      <a class="hotspot" style="left:36.29%;top:76.24%;width:28.72%;height:20.45%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Super%20Mario%20World%20%28COD789%29" target="_blank" rel="noopener" aria-label="Consultar Super Mario World no WhatsApp"></a>
+      <a class="hotspot" style="left:6.01%;top:76.24%;width:28.73%;height:20.45%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Casa%20do%20Picolino%20%28COD7%29" target="_blank" rel="noopener" aria-label="Consultar Casa do Picolino no WhatsApp"></a>
+    </div>
+  </section>
+
+  <section id="circuito" class="secao" data-pagina="22">
+    <div class="pagina-wrap">
+      <img class="page-img" src="img/page-22.jpg" loading="lazy" alt="Circuito Inflável - página 22">
+      <a class="hotspot" style="left:67.68%;top:27.39%;width:31.15%;height:22.18%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Corrida%20e%20Obst%C3%A1culos%20Standart%20%28COD759%29" target="_blank" rel="noopener" aria-label="Consultar Corrida e Obstáculos Standart no WhatsApp"></a>
+      <a class="hotspot" style="left:34.79%;top:27.42%;width:31.15%;height:22.17%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Circuito%20Infl%C3%A1vel%20%28COD677%29" target="_blank" rel="noopener" aria-label="Consultar Circuito Inflável no WhatsApp"></a>
+      <a class="hotspot" style="left:2.02%;top:27.42%;width:31.14%;height:22.17%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Corrida%20de%20Obst%C3%A1culos%20%28COD650%29" target="_blank" rel="noopener" aria-label="Consultar Corrida de Obstáculos no WhatsApp"></a>
+      <a class="hotspot" style="left:67.68%;top:50.61%;width:31.15%;height:22.18%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Circuito%20Baby%20Infl%C3%A1vel%20%28COD212%29" target="_blank" rel="noopener" aria-label="Consultar Circuito Baby Inflável no WhatsApp"></a>
+      <a class="hotspot" style="left:34.89%;top:50.61%;width:31.14%;height:22.18%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Big%20Racer%20%28COD220%29" target="_blank" rel="noopener" aria-label="Consultar Big Racer no WhatsApp"></a>
+      <a class="hotspot" style="left:2.27%;top:73.36%;width:30.88%;height:21.99%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Monster%20Racer%20T-Rex%20%28COD679%29" target="_blank" rel="noopener" aria-label="Consultar Monster Racer T-Rex no WhatsApp"></a>
+      <a class="hotspot" style="left:34.89%;top:73.36%;width:30.88%;height:21.99%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Circuito%20T-Rex%20%28COD676%29" target="_blank" rel="noopener" aria-label="Consultar Circuito T-Rex no WhatsApp"></a>
+      <a class="hotspot" style="left:67.62%;top:73.46%;width:30.88%;height:21.99%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Circuito%20Circo%20%28COD678%29" target="_blank" rel="noopener" aria-label="Consultar Circuito Circo no WhatsApp"></a>
+    </div>
+  </section>
+
+  <section id="mecanicos" class="secao" data-pagina="23">
+    <div class="pagina-wrap">
+      <img class="page-img" src="img/page-23.jpg" loading="lazy" alt="Mecânicos - página 23">
+      <a class="hotspot" style="left:35.65%;top:31.48%;width:30.66%;height:21.83%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Touro%20Mec%C3%A2nico%20Tempestade%20%28COD172%29" target="_blank" rel="noopener" aria-label="Consultar Touro Mecânico Tempestade no WhatsApp"></a>
+      <a class="hotspot" style="left:66.90%;top:31.13%;width:30.66%;height:21.83%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Touro%20Mec%C3%A2nico%20Trov%C3%A3o%20%28COD322%29" target="_blank" rel="noopener" aria-label="Consultar Touro Mecânico Trovão no WhatsApp"></a>
+      <a class="hotspot" style="left:2.98%;top:31.48%;width:30.66%;height:21.83%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Touro%20Mec%C3%A2nico%20Tornado%20%28COD571%29" target="_blank" rel="noopener" aria-label="Consultar Touro Mecânico Tornado no WhatsApp"></a>
+      <a class="hotspot" style="left:67.07%;top:53.98%;width:30.65%;height:21.83%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Touro%20Mec%C3%A2nico%20Malhado%20%28COD580%29" target="_blank" rel="noopener" aria-label="Consultar Touro Mecânico Malhado no WhatsApp"></a>
+      <a class="hotspot" style="left:2.32%;top:54.07%;width:30.66%;height:21.83%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Touro%20Mec%C3%A2nico%20Bandido%20%28COD516%29" target="_blank" rel="noopener" aria-label="Consultar Touro Mecânico Bandido no WhatsApp"></a>
+      <a class="hotspot" style="left:34.69%;top:54.07%;width:30.66%;height:21.83%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Touro%20Mec%C3%A2nico%20Max%20%28COD472%29" target="_blank" rel="noopener" aria-label="Consultar Touro Mecânico Max no WhatsApp"></a>
+      <a class="hotspot" style="left:67.10%;top:76.63%;width:30.65%;height:21.82%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Baby%20Bull%20%28COD489%29" target="_blank" rel="noopener" aria-label="Consultar Baby Bull no WhatsApp"></a>
+      <a class="hotspot" style="left:2.73%;top:76.68%;width:30.65%;height:21.83%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Touro%20Mec%C3%A2nico%20Imperador%20%28COD757%29" target="_blank" rel="noopener" aria-label="Consultar Touro Mecânico Imperador no WhatsApp"></a>
+    </div>
+  </section>
+
+  <section class="secao-cont" data-pagina="24">
+    <div class="pagina-wrap">
+      <img class="page-img" src="img/page-24.jpg" loading="lazy" alt="Mecânicos - página 24">
+      <a class="hotspot" style="left:34.43%;top:31.64%;width:30.85%;height:21.96%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Giro%20Radical%20Standart%20%28COD531%29" target="_blank" rel="noopener" aria-label="Consultar Giro Radical Standart no WhatsApp"></a>
+      <a class="hotspot" style="left:66.90%;top:31.58%;width:30.85%;height:21.97%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Surf%20Machine%20%28COD533%29" target="_blank" rel="noopener" aria-label="Consultar Surf Machine no WhatsApp"></a>
+      <a class="hotspot" style="left:1.82%;top:31.58%;width:30.85%;height:21.97%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Giro%20Radical%20%28COD22%29" target="_blank" rel="noopener" aria-label="Consultar Giro Radical no WhatsApp"></a>
+      <a class="hotspot" style="left:27.00%;top:56.50%;width:46.00%;height:33.00%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Capivara%20Mec%C3%A2nica%20%28COD692%29" target="_blank" rel="noopener" aria-label="Consultar Capivara Mecânica no WhatsApp"></a>
+    </div>
+  </section>
+
+  <section id="esportivos" class="secao" data-pagina="25">
+    <div class="pagina-wrap">
+      <img class="page-img" src="img/page-25.jpg" loading="lazy" alt="Esportivos - página 25">
+      <a class="hotspot" style="left:67.15%;top:30.81%;width:30.36%;height:21.62%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Jogo%20de%20Argolas%20%28COD285%29" target="_blank" rel="noopener" aria-label="Consultar Jogo de Argolas no WhatsApp"></a>
+      <a class="hotspot" style="left:34.57%;top:30.87%;width:30.37%;height:21.61%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Multi%20Target%20%28COD28%29" target="_blank" rel="noopener" aria-label="Consultar Multi Target no WhatsApp"></a>
+      <a class="hotspot" style="left:2.44%;top:31.34%;width:30.36%;height:21.61%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Arco%20e%20Play%20%28COD4%29" target="_blank" rel="noopener" aria-label="Consultar Arco e Play no WhatsApp"></a>
+      <a class="hotspot" style="left:2.53%;top:53.47%;width:30.37%;height:21.62%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Guerra%20de%20Cotonetes%20Infantil%20%28COD617%29" target="_blank" rel="noopener" aria-label="Consultar Guerra de Cotonetes Infantil no WhatsApp"></a>
+      <a class="hotspot" style="left:34.47%;top:53.41%;width:30.37%;height:21.61%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Guerra%20de%20Cotonetes%20%28COD617%29" target="_blank" rel="noopener" aria-label="Consultar Guerra de Cotonetes no WhatsApp"></a>
+      <a class="hotspot" style="left:67.15%;top:53.54%;width:30.36%;height:21.62%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Chute%20ao%20Alvo%20%28COD685%29" target="_blank" rel="noopener" aria-label="Consultar Chute ao Alvo no WhatsApp"></a>
+      <a class="hotspot" style="left:67.17%;top:76.08%;width:30.36%;height:21.62%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Corrida%20Maluca%20%28COD19%29" target="_blank" rel="noopener" aria-label="Consultar Corrida Maluca no WhatsApp"></a>
+      <a class="hotspot" style="left:2.73%;top:76.50%;width:30.36%;height:21.62%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Chute%20a%20Gol%20Fechado%20%28COD17%29" target="_blank" rel="noopener" aria-label="Consultar Chute a Gol Fechado no WhatsApp"></a>
+      <a class="hotspot" style="left:35.04%;top:76.08%;width:30.36%;height:21.62%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Chute%20a%20Gol%20Aberto%20%28COD200%29" target="_blank" rel="noopener" aria-label="Consultar Chute a Gol Aberto no WhatsApp"></a>
+    </div>
+  </section>
+
+  <section class="secao-cont" data-pagina="26">
+    <div class="pagina-wrap">
+      <img class="page-img" src="img/page-26.jpg" loading="lazy" alt="Esportivos - página 26">
+      <a class="hotspot" style="left:67.74%;top:31.38%;width:31.26%;height:22.26%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Basquete%20Infl%C3%A1vel%20%28COD583%29" target="_blank" rel="noopener" aria-label="Consultar Basquete Inflável no WhatsApp"></a>
+      <a class="hotspot" style="left:34.42%;top:30.93%;width:31.27%;height:22.26%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Dual%20Radical%20%28COD536%29" target="_blank" rel="noopener" aria-label="Consultar Dual Radical no WhatsApp"></a>
+      <a class="hotspot" style="left:1.54%;top:30.87%;width:31.27%;height:22.26%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Air%20Soccer%20%28COD3%29" target="_blank" rel="noopener" aria-label="Consultar Air Soccer no WhatsApp"></a>
+      <a class="hotspot" style="left:24.40%;top:56.90%;width:51.20%;height:34.30%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Alpinismo%20%28COD558%29" target="_blank" rel="noopener" aria-label="Consultar Alpinismo no WhatsApp"></a>
+    </div>
+  </section>
+
+  <section id="aquaticos" class="secao" data-pagina="27">
+    <div class="pagina-wrap">
+      <img class="page-img" src="img/page-27.jpg" loading="lazy" alt="Aquáticos - página 27">
+      <a class="hotspot" style="left:67.31%;top:28.94%;width:30.66%;height:21.83%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Tobog%C3%A3%20Casinha%20Splash%20%2B%20Mini%20Slide%20%28COD537%29" target="_blank" rel="noopener" aria-label="Consultar Tobogã Casinha Splash + Mini Slide no WhatsApp"></a>
+      <a class="hotspot" style="left:34.67%;top:28.85%;width:30.66%;height:21.83%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Tobog%C3%A3%20Casinha%20Splash%20%28COD537%29" target="_blank" rel="noopener" aria-label="Consultar Tobogã Casinha Splash no WhatsApp"></a>
+      <a class="hotspot" style="left:2.20%;top:28.85%;width:30.66%;height:21.83%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Tobog%C3%A3%20Splash%203%2C20%20%28COD283%29" target="_blank" rel="noopener" aria-label="Consultar Tobogã Splash 3,20 no WhatsApp"></a>
+      <a class="hotspot" style="left:67.50%;top:51.58%;width:30.28%;height:21.83%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Radical%20Slide%20Standart%20%28COD675%29" target="_blank" rel="noopener" aria-label="Consultar Radical Slide Standart no WhatsApp"></a>
+      <a class="hotspot" style="left:35.17%;top:51.58%;width:30.66%;height:21.83%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Radical%20Slide%20%28COD239%29" target="_blank" rel="noopener" aria-label="Consultar Radical Slide no WhatsApp"></a>
+      <a class="hotspot" style="left:19.01%;top:75.35%;width:30.66%;height:21.83%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Radical%20Splash%202%20em%201%20%28COD247%29" target="_blank" rel="noopener" aria-label="Consultar Radical Splash 2 em 1 no WhatsApp"></a>
+      <a class="hotspot" style="left:51.48%;top:75.00%;width:30.66%;height:21.83%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Mini%20Slide%20%28COD288%29" target="_blank" rel="noopener" aria-label="Consultar Mini Slide no WhatsApp"></a>
+    </div>
+  </section>
+
+  <section class="secao-cont" data-pagina="28">
+    <div class="pagina-wrap">
+      <img class="page-img" src="img/page-28.jpg" loading="lazy" alt="Aquáticos - página 28">
+      <a class="hotspot" style="left:0.36%;top:33.44%;width:32.24%;height:22.75%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Tobog%C3%A3%20Mega%20T-Rex%20%28COD680%29" target="_blank" rel="noopener" aria-label="Consultar Tobogã Mega T-Rex no WhatsApp"></a>
+      <a class="hotspot" style="left:33.76%;top:33.06%;width:31.95%;height:22.75%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Tobog%C3%A3%20Octa%20Play%20%28COD673%29" target="_blank" rel="noopener" aria-label="Consultar Tobogã Octa Play no WhatsApp"></a>
+      <a class="hotspot" style="left:66.97%;top:33.06%;width:32.24%;height:22.75%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Toboshark%20%28COD619%29" target="_blank" rel="noopener" aria-label="Consultar Toboshark no WhatsApp"></a>
+      <a class="hotspot" style="left:6.00%;top:58.50%;width:42.00%;height:30.50%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Watter%20Ball%20%28COD473%29" target="_blank" rel="noopener" aria-label="Consultar Watter Ball no WhatsApp"></a>
+      <a class="hotspot" style="left:50.91%;top:58.31%;width:43.01%;height:30.62%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Canh%C3%A3o%20de%20Espuma%20%28COD296%29" target="_blank" rel="noopener" aria-label="Consultar Canhão de Espuma no WhatsApp"></a>
+    </div>
+  </section>
+
+  <section id="futebol-sabao" class="secao" data-pagina="29">
+    <div class="pagina-wrap">
+      <img class="page-img" src="img/page-29.jpg" loading="lazy" alt="Futebol de Sabão - página 29">
+      <a class="hotspot" style="left:1.39%;top:34.19%;width:30.63%;height:22.24%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Futebol%20de%20Sab%C3%A3o%203x6%20%28COD312%29" target="_blank" rel="noopener" aria-label="Consultar Futebol de Sabão 3x6 no WhatsApp"></a>
+      <a class="hotspot" style="left:33.77%;top:34.19%;width:31.44%;height:22.24%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Futebol%20de%20Sab%C3%A3o%204x8%20%28COD552%29" target="_blank" rel="noopener" aria-label="Consultar Futebol de Sabão 4x8 no WhatsApp"></a>
+      <a class="hotspot" style="left:67.15%;top:34.23%;width:31.29%;height:22.23%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Futebol%20de%20Sab%C3%A3o%20Standart%202%20em%201%20%28COD234%29" target="_blank" rel="noopener" aria-label="Consultar Futebol de Sabão Standart 2 em 1 no WhatsApp"></a>
+      <a class="hotspot" style="left:1.86%;top:57.66%;width:30.63%;height:22.24%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Futebol%20de%20Sab%C3%A3o%20Super%203%20em%201%20%28COD773%29" target="_blank" rel="noopener" aria-label="Consultar Futebol de Sabão Super 3 em 1 no WhatsApp"></a>
+      <a class="hotspot" style="left:34.24%;top:57.66%;width:31.44%;height:22.24%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Futebol%20de%20Sab%C3%A3o%20Super%20%28COD21%29" target="_blank" rel="noopener" aria-label="Consultar Futebol de Sabão Super no WhatsApp"></a>
+      <a class="hotspot" style="left:67.62%;top:57.70%;width:31.29%;height:22.23%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Futebol%20de%20Sab%C3%A3o%20Champions%20%28COD743%29" target="_blank" rel="noopener" aria-label="Consultar Futebol de Sabão Champions no WhatsApp"></a>
+    </div>
+  </section>
+
+  <section id="exclusivos" class="secao" data-pagina="30">
+    <div class="pagina-wrap">
+      <img class="page-img" src="img/page-30.jpg" loading="lazy" alt="Brinquedos de Luxo - página 30">
+      <a class="hotspot" style="left:50.80%;top:34.24%;width:46.45%;height:33.07%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Castelo%20Branco%20%28COD621%29" target="_blank" rel="noopener" aria-label="Consultar Castelo Branco no WhatsApp"></a>
+      <a class="hotspot" style="left:30.00%;top:69.40%;width:46.00%;height:27.90%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Piscina%20de%20Bolinhas%20Branca%20%28COD779%29" target="_blank" rel="noopener" aria-label="Consultar Piscina de Bolinhas Branca no WhatsApp"></a>
+    </div>
+  </section>
+
+  <section id="jogos-mesa" class="secao" data-pagina="31">
+    <div class="pagina-wrap">
+      <img class="page-img" src="img/page-31.jpg" loading="lazy" alt="Jogos de Mesa - página 31">
+      <a class="hotspot" style="left:66.94%;top:30.04%;width:31.26%;height:22.25%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Ping%20Pong%20Infantil%20%28COD576%29" target="_blank" rel="noopener" aria-label="Consultar Ping Pong Infantil no WhatsApp"></a>
+      <a class="hotspot" style="left:33.89%;top:30.09%;width:31.25%;height:22.26%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Aero%20Hockey%20%28COD65%29" target="_blank" rel="noopener" aria-label="Consultar Aero Hockey no WhatsApp"></a>
+      <a class="hotspot" style="left:1.14%;top:30.04%;width:31.26%;height:22.25%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Pebolim%20%28COD710%29" target="_blank" rel="noopener" aria-label="Consultar Pebolim no WhatsApp"></a>
+      <a class="hotspot" style="left:66.94%;top:53.33%;width:31.26%;height:22.25%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Fliperama%20Subway%20Surfers%20%28COD648%29" target="_blank" rel="noopener" aria-label="Consultar Fliperama Subway Surfers no WhatsApp"></a>
+      <a class="hotspot" style="left:1.08%;top:53.00%;width:31.26%;height:22.26%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Fliperama%20%28COD647%29" target="_blank" rel="noopener" aria-label="Consultar Fliperama no WhatsApp"></a>
+      <a class="hotspot" style="left:34.16%;top:53.00%;width:31.26%;height:22.26%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Karaok%C3%AA%20%28COD721%29" target="_blank" rel="noopener" aria-label="Consultar Karaokê no WhatsApp"></a>
+      <a class="hotspot" style="left:50.43%;top:76.52%;width:31.26%;height:22.25%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Simulador%20Car%20Kids%20%28COD578%29" target="_blank" rel="noopener" aria-label="Consultar Simulador Car Kids no WhatsApp"></a>
+      <a class="hotspot" style="left:17.60%;top:76.60%;width:31.40%;height:22.90%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Fliperama%20Inclusivo%20%28COD586%29" target="_blank" rel="noopener" aria-label="Consultar Fliperama Inclusivo no WhatsApp"></a>
+    </div>
+  </section>
+
+  <section id="cama-elastica" class="secao" data-pagina="32">
+    <div class="pagina-wrap">
+      <img class="page-img" src="img/page-32.jpg" loading="lazy" alt="Cama Elástica - página 32">
+      <a class="hotspot" style="left:1.57%;top:29.50%;width:31.38%;height:22.34%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Cama%20El%C3%A1stica%201%2C40%20%28COD259%29" target="_blank" rel="noopener" aria-label="Consultar Cama Elástica 1,40 no WhatsApp"></a>
+      <a class="hotspot" style="left:34.91%;top:29.50%;width:31.39%;height:22.34%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Cama%20El%C3%A1stica%201%2C90%20%28COD69%29" target="_blank" rel="noopener" aria-label="Consultar Cama Elástica 1,90 no WhatsApp"></a>
+      <a class="hotspot" style="left:67.64%;top:29.50%;width:31.39%;height:22.34%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Cama%20El%C3%A1stica%202%2C10%20%28COD255%29" target="_blank" rel="noopener" aria-label="Consultar Cama Elástica 2,10 no WhatsApp"></a>
+      <a class="hotspot" style="left:0.91%;top:52.59%;width:31.39%;height:22.35%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Cama%20El%C3%A1stica%202%2C20%20%28COD71%29" target="_blank" rel="noopener" aria-label="Consultar Cama Elástica 2,20 no WhatsApp"></a>
+      <a class="hotspot" style="left:67.85%;top:52.95%;width:31.39%;height:22.35%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Cama%20El%C3%A1stica%202%2C80%20%28COD74%29" target="_blank" rel="noopener" aria-label="Consultar Cama Elástica 2,80 no WhatsApp"></a>
+      <a class="hotspot" style="left:34.52%;top:52.95%;width:31.38%;height:22.35%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Cama%20El%C3%A1stica%202%2C40%20%28COD72%29" target="_blank" rel="noopener" aria-label="Consultar Cama Elástica 2,40 no WhatsApp"></a>
+      <a class="hotspot" style="left:68.05%;top:76.46%;width:31.39%;height:22.35%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Cama%20El%C3%A1stica%204%2C40%20%28COD78%29" target="_blank" rel="noopener" aria-label="Consultar Cama Elástica 4,40 no WhatsApp"></a>
+      <a class="hotspot" style="left:34.62%;top:76.46%;width:31.38%;height:22.35%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Cama%20El%C3%A1stica%203%2C80%20%28COD76%29" target="_blank" rel="noopener" aria-label="Consultar Cama Elástica 3,80 no WhatsApp"></a>
+      <a class="hotspot" style="left:1.47%;top:76.46%;width:31.38%;height:22.35%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Cama%20El%C3%A1stica%203%2C30%20%28COD75%29" target="_blank" rel="noopener" aria-label="Consultar Cama Elástica 3,30 no WhatsApp"></a>
+    </div>
+  </section>
+
+  <section class="secao-cont" data-pagina="33">
+    <div class="pagina-wrap">
+      <img class="page-img" src="img/page-33.jpg" loading="lazy" alt="Cama Elástica - página 33">
+      <a class="hotspot" style="left:4.77%;top:29.32%;width:43.03%;height:30.63%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Cama%20El%C3%A1stica%20Coberta%20M%C3%A9dia%20%28COD81%29" target="_blank" rel="noopener" aria-label="Consultar Cama Elástica Coberta Média no WhatsApp"></a>
+      <a class="hotspot" style="left:51.76%;top:29.32%;width:43.03%;height:30.63%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Cama%20El%C3%A1stica%20Coberta%20Grande%20%28COD82%29" target="_blank" rel="noopener" aria-label="Consultar Cama Elástica Coberta Grande no WhatsApp"></a>
+      <a class="hotspot" style="left:27.00%;top:64.50%;width:46.00%;height:34.50%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Cama%20El%C3%A1stica%20Foguetinho%20%28COD263%29" target="_blank" rel="noopener" aria-label="Consultar Cama Elástica Foguetinho no WhatsApp"></a>
+    </div>
+  </section>
+
+  <section id="piscina-bolinhas" class="secao" data-pagina="34">
+    <div class="pagina-wrap">
+      <img class="page-img" src="img/page-34.jpg" loading="lazy" alt="Piscina de Bolinhas - página 34">
+      <a class="hotspot" style="left:1.48%;top:29.75%;width:30.84%;height:21.96%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Piscina%20de%20Bolinhas%20Color%C3%AA%20%28COD549%29" target="_blank" rel="noopener" aria-label="Consultar Piscina de Bolinhas Colorê no WhatsApp"></a>
+      <a class="hotspot" style="left:34.20%;top:29.77%;width:30.84%;height:21.95%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Piscina%20de%20Bolinhas%20Iglu%20%28COD89%29" target="_blank" rel="noopener" aria-label="Consultar Piscina de Bolinhas Iglu no WhatsApp"></a>
+      <a class="hotspot" style="left:67.50%;top:30.30%;width:30.83%;height:21.96%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Piscina%20de%20Bolinhas%20Thamy%20Festas%20%28COD253%29" target="_blank" rel="noopener" aria-label="Consultar Piscina de Bolinhas Thamy Festas no WhatsApp"></a>
+      <a class="hotspot" style="left:34.10%;top:52.60%;width:30.84%;height:21.96%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Piscina%20de%20Bolinhas%20%28COD85%29" target="_blank" rel="noopener" aria-label="Consultar Piscina de Bolinhas no WhatsApp"></a>
+      <a class="hotspot" style="left:2.34%;top:53.12%;width:30.84%;height:21.95%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Piscina%20de%20Bolinhas%20Yupi%20%28COD264%29" target="_blank" rel="noopener" aria-label="Consultar Piscina de Bolinhas Yupi no WhatsApp"></a>
+      <a class="hotspot" style="left:66.84%;top:52.65%;width:30.52%;height:21.96%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Piscina%20de%20Bolinhas%20Carinhas%20%28COD33%29" target="_blank" rel="noopener" aria-label="Consultar Piscina de Bolinhas Carinhas no WhatsApp"></a>
+      <a class="hotspot" style="left:33.97%;top:75.51%;width:30.83%;height:21.95%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Piscina%20de%20Bolinhas%20Cachorrinho%20%28COD33%29" target="_blank" rel="noopener" aria-label="Consultar Piscina de Bolinhas Cachorrinho no WhatsApp"></a>
+      <a class="hotspot" style="left:1.58%;top:75.51%;width:30.84%;height:21.95%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Piscina%20de%20Bolinhas%20c/%20Escorregador%20%28COD36%29" target="_blank" rel="noopener" aria-label="Consultar Piscina de Bolinhas c/ Escorregador no WhatsApp"></a>
+      <a class="hotspot" style="left:67.50%;top:75.63%;width:30.83%;height:21.95%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20Piscina%20de%20Bolinhas%20Panda%20%28COD249%29" target="_blank" rel="noopener" aria-label="Consultar Piscina de Bolinhas Panda no WhatsApp"></a>
+    </div>
+  </section>
+
+  <section id="area-baby" class="secao" data-pagina="35">
+    <div class="pagina-wrap">
+      <img class="page-img" src="img/page-35.jpg" loading="lazy" alt="Área Baby - página 35">
+      <a class="hotspot" style="left:27.42%;top:62.03%;width:45.15%;height:32.14%" href="https://wa.me/554184483455?text=Ol%C3%A1%21%20Quero%20saber%20disponibilidade%20e%20pre%C3%A7o%20deste%20brinquedo%3A%20%C3%81rea%20Baby%20Infl%C3%A1vel%20%28COD5%29" target="_blank" rel="noopener" aria-label="Consultar Área Baby Inflável no WhatsApp"></a>
+    </div>
+  </section>
+
+  <img class="page-img" src="img/page-36.jpg" loading="lazy" alt="5 motivos para alugar com a Thamy">
+  <img class="page-img" src="img/page-37.jpg" loading="lazy" alt="Atenção: supervisão constante">
+  <img class="page-img" src="img/page-38.jpg" loading="lazy" alt="Redes sociais da Thamy Festas">
+</main>
+
+<footer id="rodape">
+  Consulte a #EquipeLaranja e confira a melhor opção pra faixa etária do seu evento.<br>
+  <a href="https://wa.me/554184483455" target="_blank" rel="noopener">Fale com a Thamy Festas no WhatsApp</a>
+</footer>
+</div><!-- /#app -->
+
+<a id="voltar-topo" href="#topo" aria-label="Voltar ao topo">↑</a>
+
+<script>
+(function () {
+  var pills = Array.prototype.slice.call(document.querySelectorAll('#menu .pill'));
+  var secoes = Array.prototype.slice.call(document.querySelectorAll('.secao'));
+  var botaoTopo = document.getElementById('voltar-topo');
+  if ('IntersectionObserver' in window) {
+    var obs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        var id = entry.target.id;
+        pills.forEach(function (p) { p.classList.toggle('ativo', p.dataset.anchor === id); });
+      });
+    }, { rootMargin: '-120px 0px -70% 0px', threshold: 0 });
+    secoes.forEach(function (s) { obs.observe(s); });
+  }
+  window.addEventListener('scroll', function () {
+    botaoTopo.classList.toggle('visivel', window.scrollY > 900);
+  }, { passive: true });
+})();
+</script>
+
+<script>
+// WhatsApp costuma cortar #hash no preview. A tool manda ?s=<id> alem do hash.
+// Imagens lazy deixam a secao com altura 0 no 1o paint: precisa scroll de novo apos load.
+(function () {
+  var params = new URLSearchParams(window.location.search);
+  var id = (params.get('s') || params.get('secao') || (window.location.hash || '').replace(/^#/, '') || '').trim();
+  if (!id || !/^[a-z0-9-]+$/i.test(id)) return;
+  var el = document.getElementById(id);
+  if (!el) return;
+  var img = el.querySelector('.page-img');
+  if (img) img.loading = 'eager';
+  function go() {
+    el.scrollIntoView({ behavior: 'instant', block: 'start' });
+  }
+  go();
+  if (img && !img.complete) img.addEventListener('load', go, { once: true });
+  window.addEventListener('load', go);
+  [80, 300, 800, 1600].forEach(function (ms) { setTimeout(go, ms); });
+})();
+</script>
+
+
+<div id="carrinho-toast" role="status" aria-live="polite"></div>
+<div id="cotar-wrap" class="barra-fixa">
+  <button id="cotar-btn" type="button">🛒 Clique aqui para cotar mais de um brinquedo<small>monte seu carrinho e peça o preço de todos de uma vez</small></button>
+</div>
+<div id="carrinho-barra" class="barra-fixa">
+  <p class="aviso">👆 Toque em cada brinquedo para colocar no carrinho (até 8)</p>
+  <div class="linha">
+    <button id="sair-carrinho" type="button">Cancelar</button>
+    <button id="ver-carrinho" type="button" disabled>Carrinho vazio</button>
+  </div>
+</div>
+<div id="carrinho-folha" role="dialog" aria-modal="true" aria-labelledby="folha-titulo">
+  <div class="caixa">
+    <h2 id="folha-titulo">Seu carrinho</h2>
+    <p>Ao confirmar, o WhatsApp abre com a mensagem pronta. É só apertar enviar.</p>
+    <ul id="carrinho-lista"></ul>
+    <a id="enviar-whats" href="#" target="_blank" rel="noopener">Confirmar e pedir preço no WhatsApp</a>
+    <button id="fechar-folha" type="button">Continuar escolhendo</button>
+  </div>
+</div>
+<script>
+// DEV-587 (STAGING): carrinho para cotar varios brinquedos numa mensagem so.
+// Uma linha por item, no mesmo texto do clique individual; o agente le varias linhas.
+(function () {
+  var DESTINO = '554184483455';           // bot de staging (hall 3455)
+  var MAX = 8;                            // SLOT_MAX do agente
+  var PREFIXO = 'Disponibilidade e preço: ';   // lista curta pedida pelo Augusto (08/12); o agente de staging lê esse formato
+  var body = document.body;
+  var hotspots = Array.prototype.slice.call(document.querySelectorAll('a.hotspot[href]'));
+  var carrinho = [];                      // [{cod, nome}] na ordem em que entrou
+  var porCod = {};
+
+  hotspots.forEach(function (a) {
+    var m = a.href.match(/[?&]text=([^&]*)/);
+    if (!m) return;
+    var txt = decodeURIComponent(m[1].replace(/\+/g, ' '));
+    var r = txt.match(/:\s*(.+?)\s*\((COD\d+)\)\s*$/);
+    if (!r) return;
+    a.dataset.nome = r[1];
+    a.dataset.cod = r[2];
+    (porCod[r[2]] = porCod[r[2]] || []).push(a);
+  });
+
+  var toastEl = document.getElementById('carrinho-toast'), toastT;
+  function toast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('visivel');
+    clearTimeout(toastT);
+    toastT = setTimeout(function () { toastEl.classList.remove('visivel'); }, 2200);
+  }
+
+  function mensagem() {
+    return carrinho.map(function (i) { return PREFIXO + i.nome + ' (' + i.cod + ')'; }).join('\n');
+  }
+
+  var btnVer = document.getElementById('ver-carrinho');
+  var lista = document.getElementById('carrinho-lista');
+  var enviar = document.getElementById('enviar-whats');
+  var folha = document.getElementById('carrinho-folha');
+
+  function atualizar() {
+    Object.keys(porCod).forEach(function (cod) {
+      var modo = body.classList.contains('modo-carrinho');
+      porCod[cod].forEach(function (a) {
+        var dentro = carrinho.some(function (i) { return i.cod === cod && i.nome === a.dataset.nome; });
+        a.classList.toggle('no-carrinho', dentro);
+        if (modo) { a.setAttribute('role', 'button'); a.setAttribute('aria-pressed', String(dentro)); }
+        else { a.removeAttribute('role'); a.removeAttribute('aria-pressed'); }
+      });
+    });
+    var n = carrinho.length;
+    btnVer.disabled = n === 0;
+    btnVer.textContent = n === 0 ? 'Carrinho vazio' : 'Ver carrinho (' + n + ') →';
+    lista.innerHTML = '';
+    carrinho.forEach(function (i) {
+      var li = document.createElement('li');
+      var sp = document.createElement('span');
+      sp.textContent = i.nome + ' ';
+      var sm = document.createElement('small'); sm.textContent = i.cod; sp.appendChild(sm);
+      var b = document.createElement('button'); b.type = 'button'; b.textContent = 'Tirar';
+      b.addEventListener('click', function () { tirar(i.cod); if (!carrinho.length) fecharFolha(); });
+      li.appendChild(sp); li.appendChild(b); lista.appendChild(li);
+    });
+    enviar.href = 'https://wa.me/' + DESTINO + '?text=' + encodeURIComponent(mensagem());
+    enviar.textContent = 'Confirmar e pedir preço no WhatsApp (' + n + ')';
+  }
+
+  function tirar(cod) {
+    carrinho = carrinho.filter(function (i) { return i.cod !== cod; });
+    atualizar();
+  }
+
+  function alternar(a) {
+    var cod = a.dataset.cod;
+    var mesmo = carrinho.filter(function (i) { return i.cod === cod; })[0];
+    if (mesmo && mesmo.nome === a.dataset.nome) {
+      tirar(cod); toast('Saiu do carrinho: ' + a.dataset.nome);
+      return;
+    }
+    if (mesmo) { // o catálogo reaproveita alguns códigos em brinquedos diferentes; o agente conta o código uma vez
+      toast('Esse brinquedo tem o mesmo código de "' + mesmo.nome + '", que já está no carrinho.');
+      return;
+    }
+    if (carrinho.length >= MAX) { toast('Máximo de ' + MAX + ' brinquedos por vez. Tire um para trocar.'); return; }
+    carrinho.push({ cod: cod, nome: a.dataset.nome });
+    atualizar();
+    toast('🛒 No carrinho: ' + a.dataset.nome + ' (' + carrinho.length + '/' + MAX + ')');
+  }
+
+  hotspots.forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      if (!body.classList.contains('modo-carrinho') || !a.dataset.cod) return; // clique normal: abre o WhatsApp com 1 item
+      e.preventDefault();
+      alternar(a);
+    });
+  });
+
+  var focoAntes = null;
+  function abrirFolha() {
+    if (!carrinho.length) return;
+    focoAntes = document.activeElement;
+    folha.classList.add('aberta');
+    enviar.focus();
+  }
+  function fecharFolha() {
+    if (!folha.classList.contains('aberta')) return;
+    folha.classList.remove('aberta');
+    if (focoAntes && focoAntes.focus) focoAntes.focus();
+  }
+  document.addEventListener('keydown', function (e) {
+    if (!folha.classList.contains('aberta')) return;
+    if (e.key === 'Escape') { fecharFolha(); return; }
+    if (e.key === 'Tab') { // prende o foco dentro da folha
+      var f = Array.prototype.slice.call(folha.querySelectorAll('a[href], button'));
+      var i = f.indexOf(document.activeElement);
+      if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); }
+      else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); }
+    }
+  });
+  document.getElementById('cotar-btn').addEventListener('click', function () {
+    body.classList.add('modo-carrinho'); atualizar();
+    toast('Toque em cada brinquedo para descobrir o preço');
+  });
+  document.getElementById('sair-carrinho').addEventListener('click', function () {
+    body.classList.remove('modo-carrinho'); carrinho = []; atualizar(); fecharFolha();
+  });
+  btnVer.addEventListener('click', abrirFolha);
+  document.getElementById('fechar-folha').addEventListener('click', fecharFolha);
+  folha.addEventListener('click', function (e) { if (e.target === folha) fecharFolha(); });
+  enviar.addEventListener('click', function (e) { if (!carrinho.length) e.preventDefault(); });
+
+  window.__carrinho = { mensagem: mensagem, itens: function () { return carrinho.slice(); }, href: function () { return enviar.href; } };
+  atualizar();
+})();
+</script>
+</body>
+</html>
