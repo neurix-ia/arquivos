@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <!-- DEV-285 copy of catalogo/ (V1). Not production. Images: img/. -->
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Catálogo Thamy Festas 2026 (V1 DEV-285)</title>
+<title>[STAGING] Catálogo Thamy Festas 2026 (V1 DEV-285)</title>
 <style>
   :root {
     --laranja: #ff6a1a;
@@ -121,10 +121,10 @@
   #voltar-topo.visivel { opacity: 1; pointer-events: auto; }
 
   /* ---- carrinho (DEV-825, staging) ---- */
-  @keyframes piscar { 0%,100% { transform: scale(1); box-shadow: 0 4px 14px rgba(232,89,12,.45);} 50% { transform: scale(1.04); box-shadow: 0 0 0 6px rgba(255,106,26,.25), 0 4px 18px rgba(232,89,12,.6);} }
+  @keyframes piscar { 0%,100% { transform: scale(1); box-shadow: 0 4px 14px rgba(120,160,0,.45);} 50% { transform: scale(1.04); box-shadow: 0 0 0 7px rgba(190,230,40,.35), 0 4px 18px rgba(120,160,0,.6);} }
   .barra-fixa { position: fixed; left: 50%; transform: translateX(-50%); bottom: 0; width: 100%; max-width: var(--largura-max); z-index: 30; padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); }
-  #cotar-btn { display: block; width: 100%; border: 0; border-radius: 14px; padding: 14px 12px; font-size: 16px; font-weight: 800; color: #fff; background: linear-gradient(135deg, #ff6a1a, #e8590c); animation: piscar 1.4s ease-in-out infinite; cursor: pointer; font-family: inherit; }
-  #cotar-btn small { display: block; font-weight: 500; font-size: 12px; opacity: .9; margin-top: 2px; }
+  #cotar-btn { display: block; width: 100%; border: 0; border-radius: 14px; padding: 14px 12px; font-size: 16px; font-weight: 800; color: #1d2a00; background: linear-gradient(135deg, #d4f53c, #a6d81e); animation: piscar 1.4s ease-in-out infinite; cursor: pointer; font-family: inherit; }
+  #cotar-btn small { display: block; font-weight: 600; font-size: 12px; opacity: .85; margin-top: 2px; }
   #carrinho-barra { background: #2b2320; color: #fff; border-radius: 16px 16px 0 0; box-shadow: 0 -4px 18px rgba(0,0,0,.25); display: none; }
   body.modo-carrinho #carrinho-barra { display: block; }
   body.modo-carrinho #cotar-wrap { display: none; }
@@ -659,7 +659,7 @@
 (function () {
   var DESTINO = '554184483455';           // bot de staging (hall 3455)
   var MAX = 8;                            // SLOT_MAX do agente
-  var PREFIXO = 'Olá! Quero saber disponibilidade e preço deste brinquedo: ';
+  var PREFIXO = 'Disponibilidade e preço: ';   // lista curta pedida pelo Augusto (08/12); o agente de staging lê esse formato
   var body = document.body;
   var hotspots = Array.prototype.slice.call(document.querySelectorAll('a.hotspot[href]'));
   var carrinho = [];                      // [{cod, nome}] na ordem em que entrou
