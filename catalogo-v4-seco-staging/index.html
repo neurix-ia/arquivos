@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<!-- DEV-587 catalogo novo (PDF Canva 08/12/2026), base catalogo-v1. Images: img/. -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>[STAGING] Catálogo Thamy Festas 2026 (seco)</title>
+<style>
+  :root {
+    --laranja: #ff6a1a;
+    --laranja-escuro: #e8590c;
+    --creme: #fff8f0;
+    --texto: #2b2320;
+    --largura-max: 480px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    padding: 0;
+    background: #e7e1d8;
+    color: var(--texto);
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+  #app {
+    max-width: var(--largura-max);
+    margin: 0 auto;
+    background: var(--creme);
+    min-height: 100vh;
+    box-shadow: 0 0 40px rgba(0,0,0,.12);
+  }
+  #topo {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: linear-gradient(135deg, var(--laranja), var(--laranja-escuro));
+    box-shadow: 0 2px 10px rgba(0,0,0,.15);
+  }
+  #topo h1 {
+    margin: 0;
+    padding: 12px 16px 8px;
+    color: #fff;
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: .2px;
+    text-align: center;
+  }
+  #topo h1 span { opacity: .85; font-weight: 500; font-size: 13px; display: block; margin-top: 2px; }
+  #menu {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding: 0 12px 12px;
+    scrollbar-width: none;
+  }
+  #menu::-webkit-scrollbar { display: none; }
+  .pill {
+    flex: 0 0 auto;
+    background: rgba(255,255,255,.16);
+    color: #fff;
+    border: 1px solid rgba(255,255,255,.35);
+    border-radius: 999px;
+    padding: 7px 14px;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    text-decoration: none;
+    transition: background .15s ease, transform .1s ease;
+  }
+  .pill:active { transform: scale(.96); }
+  .pill.ativo { background: #fff; color: var(--laranja-escuro); }
+  .pill.sub { background: rgba(255,255,255,.08); font-weight: 500; font-size: 12px; padding: 6px 12px; }
+  .separador-menu { flex: 0 0 auto; width: 1px; background: rgba(255,255,255,.3); margin: 4px 2px; }
+  .secao { scroll-margin-top: 96px; }
+  .page-img { display: block; width: 100%; height: auto; aspect-ratio: 1000 / 1778; }
+
+  /* ---- areas clicaveis invisiveis em cima da foto de cada brinquedo ---- */
+  .pagina-wrap { position: relative; }
+  .hotspot {
+    position: absolute;
+    display: block;
+    background: rgba(255,255,255,0);
+    -webkit-tap-highlight-color: rgba(255,106,26,.25);
+    transition: background .15s ease;
+  }
+  .hotspot:active { background: rgba(255,106,26,.18); }
+  @media (hover: hover) {
+    .hotspot:hover { background: rgba(255,106,26,.10); }
+  }
+
+  #rodape {
+    background: #2b2320;
+    color: #fff2e6;
+    text-align: center;
+    padding: 28px 16px 36px;
+    font-size: 13px;
+    line-height: 1.7;
+  }
+  #rodape a { color: #ffb27a; text-decoration: none; font-weight: 600; }
+  #voltar-topo {
+    position: fixed;
+    right: max(14px, calc(50vw - (var(--largura-max) / 2) + 14px));
+    bottom: 14px;
+    z-index: 20;
+    background: var(--laranja-escuro);
+    color: #fff;
+    border-radius: 50%;
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    font-size: 18px;
+    box-shadow: 0 3px 10px rgba(0,0,0,.3);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .2s ease;
+  }
+  #voltar-topo.visivel { opacity: 1; pointer-events: auto; }
+
+  /* ---- botão WhatsApp sem texto (DEV-825 v2) ---- */
+  #whats-btn { position: fixed; right: 16px; bottom: 18px; z-index: 50; width: 60px; height: 60px; border-radius: 50%; background: #25d366; box-shadow: 0 4px 14px rgba(0,0,0,.3); display: flex; align-items: center; justify-content: center; }
+  #whats-btn svg { width: 34px; height: 34px; fill: #fff; }
+  #voltar-topo { bottom: 90px !important; }
+</style>
+</head>
+<body>
+<!-- STAGING DEV-825 v2: catálogo seco (só imagem e categoria) + botão WhatsApp sem texto. Destino padrão 554184483455 (bot de teste). -->
+
+<div id="app">
+<header id="topo">
+  <h1>Catálogo Thamy Festas <span>toque num grupo pra ir direto na página 🎈</span></h1>
+  <nav id="menu">
+    <a class="pill" href="#mini-inflaveis" data-anchor="mini-inflaveis">Mini Infláveis</a>
+    <a class="pill" href="#tobogas" data-anchor="tobogas">Tobogãs</a>
+    <a class="pill" href="#castelos" data-anchor="castelos">Castelos</a>
+    <a class="pill" href="#tobogas-piscina" data-anchor="tobogas-piscina">Tobogãs c/ Piscina</a>
+    <a class="pill" href="#meninas" data-anchor="meninas">Para as Meninas</a>
+    <span class="separador-menu"></span>
+    <a class="pill sub" href="#personalizado-mickey" data-anchor="personalizado-mickey">Mickey</a>
+    <a class="pill sub" href="#personalizado-patrulha" data-anchor="personalizado-patrulha">Patrulha Canina</a>
+    <a class="pill sub" href="#personalizado-dino" data-anchor="personalizado-dino">Dinossauros</a>
+    <a class="pill sub" href="#personalizado-aranha" data-anchor="personalizado-aranha">Homem-Aranha</a>
+    <a class="pill sub" href="#personalizado-safari" data-anchor="personalizado-safari">Safari</a>
+    <a class="pill sub" href="#personalizado-pirata" data-anchor="personalizado-pirata">Fundo do Mar</a>
+    <a class="pill sub" href="#personalizado-carros" data-anchor="personalizado-carros">Carros</a>
+    <a class="pill sub" href="#personalizado-sonic" data-anchor="personalizado-sonic">Sonic</a>
+    <a class="pill sub" href="#personalizado-batman" data-anchor="personalizado-batman">Batman</a>
+    <a class="pill sub" href="#personalizado-circo" data-anchor="personalizado-circo">Circo</a>
+    <a class="pill sub" href="#personalizado-toy-story" data-anchor="personalizado-toy-story">Toy Story</a>
+    <a class="pill sub" href="#personalizado-fazenda" data-anchor="personalizado-fazenda">Fazendinha</a>
+    <a class="pill sub" href="#personalizado-tigre" data-anchor="personalizado-tigre">Tigre</a>
+    <span class="separador-menu"></span>
+    <a class="pill" href="#multi-atividades" data-anchor="multi-atividades">Multi Atividades</a>
+    <a class="pill" href="#circuito" data-anchor="circuito">Circuito Inflável</a>
+    <a class="pill" href="#mecanicos" data-anchor="mecanicos">Mecânicos</a>
+    <a class="pill" href="#esportivos" data-anchor="esportivos">Esportivos</a>
+    <a class="pill" href="#aquaticos" data-anchor="aquaticos">Aquáticos</a>
+    <a class="pill" href="#futebol-sabao" data-anchor="futebol-sabao">Futebol de Sabão</a>
+    <a class="pill" href="#exclusivos" data-anchor="exclusivos">Brinquedos de Luxo</a>
+    <a class="pill" href="#jogos-mesa" data-anchor="jogos-mesa">Jogos de Mesa</a>
+    <a class="pill" href="#cama-elastica" data-anchor="cama-elastica">Cama Elástica</a>
+    <a class="pill" href="#piscina-bolinhas" data-anchor="piscina-bolinhas">Piscina de Bolinhas</a>
+    <a class="pill" href="#area-baby" data-anchor="area-baby">Área Baby</a>
+  </nav>
+</header>
+
+<main>
+  <img class="page-img" src="../catalogo-v3-staging/img/page-01.jpg" loading="eager" alt="Capa do catálogo Thamy Festas 2026">
+  <img class="page-img" src="../catalogo-v3-staging/img/page-02.jpg" loading="lazy" alt="Sobre a Thamy Festas">
+  <section id="mini-inflaveis" class="secao" data-pagina="3">
+    <div class="pagina-wrap">
+      <img class="page-img" src="../catalogo-v3-staging/img/page-03.jpg" loading="lazy" alt="Mini Infláveis - página 3">
+    </div>
+  </section>
+
+  <section id="tobogas" class="secao" data-pagina="4">
+    <div class="pagina-wrap">
+      <img class="page-img" src="../catalogo-v3-staging/img/page-04.jpg" loading="lazy" alt="Tobogãs - página 4">
+    </div>
+  </section>
+
+  <section id="castelos" class="secao" data-pagina="5">
+    <div class="pagina-wrap">
+      <img class="page-img" src="../catalogo-v3-staging/img/page-05.jpg" loading="lazy" alt="Castelos - página 5">
+    </div>
+  </section>
+
+  <section class="secao-cont" data-pagina="6">
+    <div class="pagina-wrap">
+      <img class="page-img" src="../catalogo-v3-staging/img/page-06.jpg" loading="lazy" alt="Castelos - página 6">
+    </div>
+  </section>
+
+  <section id="tobogas-piscina" class="secao" data-pagina="7">
+    <div class="pagina-wrap">
+      <img class="page-img" src="../catalogo-v3-staging/img/page-07.jpg" loading="lazy" alt="Tobogãs c/ Piscina - página 7">
+    </div>
+  </section>
+
+  <section id="meninas" class="secao" data-pagina="8">
+    <div class="pagina-wrap">
+      <img class="page-img" src="../catalogo-v3-staging/img/page-08.jpg" loading="lazy" alt="Para as Meninas - página 8">
+    </div>
+  </section>
+
+  <section class="secao-cont" data-pagina="9">
+    <div class="pagina-wrap">
+      <img class="page-img" src="../catalogo-v3-staging/img/page-09.jpg" loading="lazy" alt="Para as Meninas - página 9">
+    </div>
+  </section>
+
+  <section class="secao-cont" data-pagina="10">
+    <div class="pagina-wrap">
+      <img class="page-img" src="../catalogo-v3-staging/img/page-10.jpg" loading="lazy" alt="Para as Meninas - página 10">
+    </div>
+  </section>
+
+  <section id="personalizado-mickey" class="secao" data-pagina="11">
+    <div class="pagina-wrap">
+      <img class="page-img" src="../catalogo-v3-staging/img/page-11.jpg" loading="lazy" alt="Mickey - página 11">
+    </div>
+  </section>
+
+  <section id="personalizado-patrulha" class="secao" data-pagina="12">
+    <div class="pagina-wrap">
+      <img class="page-img" src="../catalogo-v3-staging/img/page-12.jpg" loading="lazy" alt="Patrulha Canina - página 12">
+    </div>
+  </section>
+
+  <section id="personalizado-dino" class="secao" data-pagina="13">
+    <div class="pagina-wrap">
+      <img class="page-img" src="../catalogo-v3-staging/img/page-13.jpg" loading="lazy" alt="Dinossauros - página 13">
+    </div>
+  </section>
+
+  <section id="personalizado-aranha" class="secao" data-pagina="14">
+    <div class="pagina-wrap">
+      <img class="page-img" src="../catalogo-v3-staging/img/page-14.jpg" loading="lazy" alt="Homem-Aranha - página 14">
+    </div>
+  </section>
+
+  <section id="personalizado-safari" class="secao" data-pagina="15">
+    <div class="pagina-wrap">
+      <img class="page-img" src="../catalogo-v3-staging/img/page-15.jpg" loading="lazy" alt="Safari - página 15">
+    </div>
+  </section>
+
+  <section id="personalizado-pirata" class="secao" data-pagina="16">
+    <div class="pagina-wrap">
+      <img class="page-img" src="../catalogo-v3-staging/img/page-16.jpg" loading="lazy" alt="Fundo do Mar - página 16">
+    </div>
+  </section>
+
+  <section id="personalizado-carros" class="secao" data-pagina="17">
+    <div class="pagina-wrap">
+      <img class="page-img" src="../catalogo-v3-staging/img/page-17.jpg" loading="lazy" alt="Carros - página 17">
+      <span id="personalizado-sonic" class="secao" style="position:absolute;left:0;top:70%;width:100%;height:30%;pointer-events:none"></span>
+    </div>
+  </section>
+
+  <section id="personalizado-batman" class="secao" data-pagina="18">
+    <div class="pagina-wrap">
+      <img class="page-img" src="../catalogo-v3-staging/img/page-18.jpg" loading="lazy" alt="Batman - página 18">
+    </div>
+  </section>
+
+  <section id="personalizado-circo" class="secao" data-pagina="19">
+    <div class="pagina-wrap">
+      <img class="page-img" src="../catalogo-v3-staging/img/page-19.jpg" loading="lazy" alt="Circo - página 19">
+      <span id="personalizado-toy-story" class="secao" style="position:absolute;left:0;top:53%;width:100%;height:47%;pointer-events:none"></span>
+    </div>
+  </section>
+
+  <section id="personalizado-fazenda" class="secao" data-pagina="20">
+    <div class="pagina-wrap">
+      <img class="page-img" src="../catalogo-v3-staging/img/page-20.jpg" loading="lazy" alt="Fazendinha - página 20">
+      <span id="personalizado-tigre" class="secao" style="position:absolute;left:0;top:52%;width:100%;height:48%;pointer-events:none"></span>
+    </div>
+  </section>
+
+  <section id="multi-atividades" class="secao" data-pagina="21">
+    <div class="pagina-wrap">
+      <img class="page-img" src="../catalogo-v3-staging/img/page-21.jpg" loading="lazy" alt="Multi Atividades - página 21">
+    </div>
+  </section>
+
+  <section id="circuito" class="secao" data-pagina="22">
+    <div class="pagina-wrap">
+      <img class="page-img" src="../catalogo-v3-staging/img/page-22.jpg" loading="lazy" alt="Circuito Inflável - página 22">
+    </div>
+  </section>
+
+  <section id="mecanicos" class="secao" data-pagina="23">
+    <div class="pagina-wrap">
+      <img class="page-img" src="../catalogo-v3-staging/img/page-23.jpg" loading="lazy" alt="Mecânicos - página 23">
+    </div>
+  </section>
+
+  <section class="secao-cont" data-pagina="24">
+    <div class="pagina-wrap">
+      <img class="page-img" src="../catalogo-v3-staging/img/page-24.jpg" loading="lazy" alt="Mecânicos - página 24">
+    </div>
+  </section>
+
+  <section id="esportivos" class="secao" data-pagina="25">
+    <div class="pagina-wrap">
+      <img class="page-img" src="../catalogo-v3-staging/img/page-25.jpg" loading="lazy" alt="Esportivos - página 25">
+    </div>
+  </section>
+
+  <section class="secao-cont" data-pagina="26">
+    <div class="pagina-wrap">
+      <img class="page-img" src="../catalogo-v3-staging/img/page-26.jpg" loading="lazy" alt="Esportivos - página 26">
+    </div>
+  </section>
+
+  <section id="aquaticos" class="secao" data-pagina="27">
+    <div class="pagina-wrap">
+      <img class="page-img" src="../catalogo-v3-staging/img/page-27.jpg" loading="lazy" alt="Aquáticos - página 27">
+    </div>
+  </section>
+
+  <section class="secao-cont" data-pagina="28">
+    <div class="pagina-wrap">
+      <img class="page-img" src="../catalogo-v3-staging/img/page-28.jpg" loading="lazy" alt="Aquáticos - página 28">
+    </div>
+  </section>
+
+  <section id="futebol-sabao" class="secao" data-pagina="29">
+    <div class="pagina-wrap">
+      <img class="page-img" src="../catalogo-v3-staging/img/page-29.jpg" loading="lazy" alt="Futebol de Sabão - página 29">
+    </div>
+  </section>
+
+  <section id="exclusivos" class="secao" data-pagina="30">
+    <div class="pagina-wrap">
+      <img class="page-img" src="../catalogo-v3-staging/img/page-30.jpg" loading="lazy" alt="Brinquedos de Luxo - página 30">
+    </div>
+  </section>
+
+  <section id="jogos-mesa" class="secao" data-pagina="31">
+    <div class="pagina-wrap">
+      <img class="page-img" src="../catalogo-v3-staging/img/page-31.jpg" loading="lazy" alt="Jogos de Mesa - página 31">
+    </div>
+  </section>
+
+  <section id="cama-elastica" class="secao" data-pagina="32">
+    <div class="pagina-wrap">
+      <img class="page-img" src="../catalogo-v3-staging/img/page-32.jpg" loading="lazy" alt="Cama Elástica - página 32">
+    </div>
+  </section>
+
+  <section class="secao-cont" data-pagina="33">
+    <div class="pagina-wrap">
+      <img class="page-img" src="../catalogo-v3-staging/img/page-33.jpg" loading="lazy" alt="Cama Elástica - página 33">
+    </div>
+  </section>
+
+  <section id="piscina-bolinhas" class="secao" data-pagina="34">
+    <div class="pagina-wrap">
+      <img class="page-img" src="../catalogo-v3-staging/img/page-34.jpg" loading="lazy" alt="Piscina de Bolinhas - página 34">
+    </div>
+  </section>
+
+  <section id="area-baby" class="secao" data-pagina="35">
+    <div class="pagina-wrap">
+      <img class="page-img" src="../catalogo-v3-staging/img/page-35.jpg" loading="lazy" alt="Área Baby - página 35">
+    </div>
+  </section>
+
+  <img class="page-img" src="../catalogo-v3-staging/img/page-36.jpg" loading="lazy" alt="5 motivos para alugar com a Thamy">
+  <img class="page-img" src="../catalogo-v3-staging/img/page-37.jpg" loading="lazy" alt="Atenção: supervisão constante">
+  <img class="page-img" src="../catalogo-v3-staging/img/page-38.jpg" loading="lazy" alt="Redes sociais da Thamy Festas">
+</main>
+
+<footer id="rodape">
+  Consulte a #EquipeLaranja e confira a melhor opção pra faixa etária do seu evento.
+</footer>
+</div><!-- /#app -->
+
+<a id="voltar-topo" href="#topo" aria-label="Voltar ao topo">↑</a>
+
+<script>
+(function () {
+  var pills = Array.prototype.slice.call(document.querySelectorAll('#menu .pill'));
+  var secoes = Array.prototype.slice.call(document.querySelectorAll('.secao'));
+  var botaoTopo = document.getElementById('voltar-topo');
+  if ('IntersectionObserver' in window) {
+    var obs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        var id = entry.target.id;
+        pills.forEach(function (p) { p.classList.toggle('ativo', p.dataset.anchor === id); });
+      });
+    }, { rootMargin: '-120px 0px -70% 0px', threshold: 0 });
+    secoes.forEach(function (s) { obs.observe(s); });
+  }
+  window.addEventListener('scroll', function () {
+    botaoTopo.classList.toggle('visivel', window.scrollY > 900);
+  }, { passive: true });
+})();
+</script>
+
+<script>
+// WhatsApp costuma cortar #hash no preview. A tool manda ?s=<id> alem do hash.
+// Imagens lazy deixam a secao com altura 0 no 1o paint: precisa scroll de novo apos load.
+(function () {
+  var params = new URLSearchParams(window.location.search);
+  var id = (params.get('s') || params.get('secao') || (window.location.hash || '').replace(/^#/, '') || '').trim();
+  if (!id || !/^[a-z0-9-]+$/i.test(id)) return;
+  var el = document.getElementById(id);
+  if (!el) return;
+  var img = el.querySelector('.page-img');
+  if (img) img.loading = 'eager';
+  function go() {
+    el.scrollIntoView({ behavior: 'instant', block: 'start' });
+  }
+  go();
+  if (img && !img.complete) img.addEventListener('load', go, { once: true });
+  window.addEventListener('load', go);
+  [80, 300, 800, 1600].forEach(function (ms) { setTimeout(go, ms); });
+})();
+</script>
+
+
+<a id="whats-btn" href="https://wa.me/554184483455" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.2.6 4.4 1.7 6.3L3.2 29l7.3-1.9c1.8 1 3.8 1.5 5.5 1.5 7 0 12.7-5.6 12.7-12.6S23 3 16 3zm0 23.2c-1.9 0-3.7-.5-5.3-1.4l-.4-.2-4.3 1.1 1.2-4.2-.3-.4a10.4 10.4 0 0 1-1.6-5.5C5.3 9.8 10.1 5.1 16 5.1s10.7 4.7 10.7 10.5S21.9 26.2 16 26.2zm5.9-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.7c-.3-.6.3-.5 1-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4s-1.2 1.1-1.2 2.7 1.2 3.2 1.4 3.4 2.3 3.6 5.6 5c2.1.9 2.9.9 4 .8.6-.1 1.9-.8 2.2-1.5s.3-1.4.2-1.5-.3-.2-.6-.3z"/></svg></a>
+<script>
+// ?tel=<numero> troca o destino (o agente manda o numero da instancia); sem ?tel fica no bot de teste.
+(function () {
+  var t = (new URLSearchParams(location.search).get('tel') || '').replace(/\D/g, '');
+  if (t.length >= 12 && t.length <= 13) document.getElementById('whats-btn').href = 'https://wa.me/' + t;
+})();
+</script>
+</body>
+</html>
