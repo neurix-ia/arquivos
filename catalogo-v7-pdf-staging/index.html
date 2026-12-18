@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Thamy Festas · Catálogo 2026</title>
+<meta name="theme-color" content="#ff6a1a">
+<style>
+  :root { --laranja:#ff6a1a; --laranja-escuro:#e8590c; --creme:#fff8f0; --texto:#2b2320; --topo-h:96px; --largura-max:720px; }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:auto; -webkit-text-size-adjust:100%; }
+  body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif; background:#e7e1d8; color:var(--texto); }
+  #topo { position:fixed; top:0; left:0; right:0; z-index:20; background:linear-gradient(135deg,var(--laranja),var(--laranja-escuro)); box-shadow:0 2px 8px rgba(0,0,0,.25); }
+  #topo h1 { margin:0; padding:9px 12px 4px; font-size:17px; line-height:1.2; color:#fff; font-weight:800; text-align:center; }
+  #chips { display:flex; gap:8px; overflow-x:auto; padding:4px 10px 9px; -webkit-overflow-scrolling:touch; scrollbar-width:none; }
+  #chips::-webkit-scrollbar { display:none; }
+  .chip { flex:0 0 auto; padding:7px 13px; border-radius:999px; background:rgba(255,255,255,.2); color:#fff; text-decoration:none; font-size:14px; font-weight:700; white-space:nowrap; min-height:34px; display:inline-flex; align-items:center; border:1.5px solid rgba(255,255,255,.55); }
+  .chip.ativo { background:#fff; color:#b8460a; border-color:#fff; }
+  a:focus-visible, button:focus-visible, img:focus-visible { outline:3px solid #2b2320; outline-offset:2px; box-shadow:0 0 0 5px #fff; }
+  main { max-width:var(--largura-max); margin:0 auto; padding-top:var(--topo-h); background:var(--creme); }
+  .sec { position:relative; }
+  .sec h2 { margin:0; padding:12px 14px 8px; font-size:18px; color:#b8460a; border-left:6px solid var(--laranja); background:var(--creme); }
+  .pg { margin:0 0 6px; }
+  .pg img { display:block; width:100%; height:auto; aspect-ratio:1400/2489; background:#f3e6d8; cursor:zoom-in; }
+  .capa .pg, .inst .pg { margin-bottom:0; }
+  .alias { position:absolute; top:0; left:0; width:1px; height:1px; }
+  #rodape { padding:22px 16px calc(28px + env(safe-area-inset-bottom)); background:#2b2320; text-align:center; }
+  #rodape a { display:flex; align-items:center; justify-content:center; min-height:52px; max-width:420px; margin:0 auto; border-radius:14px; background:#128c4a; color:#fff; font-size:17px; font-weight:800; text-decoration:none; box-shadow:0 3px 0 #0b6b37; }
+  #zoom { position:fixed; inset:0; z-index:50; background:rgba(20,12,8,.96); display:none; overflow:auto; -webkit-overflow-scrolling:touch; }
+  #zoom.aberto { display:block; }
+  #zoom img { display:block; margin:0 auto; width:auto; height:100vh; max-width:100vw; object-fit:contain; touch-action:pinch-zoom pan-x pan-y; }
+  #zoom.grande img { width:200vw; max-width:none; height:auto; }
+  #fechar { position:fixed; top:10px; right:10px; z-index:51; width:48px; height:48px; border-radius:50%; border:2px solid #fff; background:#2b2320; color:#fff; font-size:26px; line-height:1; cursor:pointer; display:none; }
+  #zoom.aberto ~ #fechar { display:block; }
+  #dica { position:fixed; left:50%; bottom:14px; transform:translateX(-50%); z-index:51; background:#2b2320; color:#fff; border:1px solid #fff; padding:8px 14px; border-radius:999px; font-size:13px; display:none; }
+  #zoom.aberto ~ #dica { display:block; }
+</style>
+</head>
+<body>
+<header id="topo">
+  <h1>Thamy Festas · Catálogo 2026</h1>
+  <nav id="chips" aria-label="Categorias"><a class="chip" href="#mini-inflaveis" data-s="mini-inflaveis">Mini Infláveis</a><a class="chip" href="#tobogas" data-s="tobogas">Tobogãs</a><a class="chip" href="#tobogas-com-piscina-de-bolinhas" data-s="tobogas-com-piscina-de-bolinhas">Tobogãs c/ Bolinhas</a><a class="chip" href="#castelos" data-s="castelos">Castelos</a><a class="chip" href="#meninas" data-s="meninas">Para as Meninas</a><a class="chip" href="#personalizado-mickey" data-s="personalizado-mickey">Mickey</a><a class="chip" href="#personalizado-patrulha" data-s="personalizado-patrulha">Patrulha Canina</a><a class="chip" href="#personalizado-dino" data-s="personalizado-dino">Dino</a><a class="chip" href="#personalizado-aranha" data-s="personalizado-aranha">Homem-Aranha</a><a class="chip" href="#personalizado-safari" data-s="personalizado-safari">Safari</a><a class="chip" href="#personalizado-pirata" data-s="personalizado-pirata">Fundo do Mar</a><a class="chip" href="#personalizado-carros" data-s="personalizado-carros">Carros e Sonic</a><a class="chip" href="#personalizado-batman" data-s="personalizado-batman">Batman</a><a class="chip" href="#personalizado-circo" data-s="personalizado-circo">Circo e Toy Story</a><a class="chip" href="#personalizado-fazenda" data-s="personalizado-fazenda">Fazendinha e Tigre</a><a class="chip" href="#multi-atividades" data-s="multi-atividades">Multi Atividades</a><a class="chip" href="#circuito" data-s="circuito">Circuitos</a><a class="chip" href="#mecanicos" data-s="mecanicos">Mecânicos</a><a class="chip" href="#esportivos" data-s="esportivos">Esportivos</a><a class="chip" href="#aquaticos" data-s="aquaticos">Aquáticos</a><a class="chip" href="#futebol-sabao" data-s="futebol-sabao">Futebol de Sabão</a><a class="chip" href="#exclusivos" data-s="exclusivos">Luxo</a><a class="chip" href="#jogos-mesa" data-s="jogos-mesa">Mesa de Jogos</a><a class="chip" href="#cama-elastica" data-s="cama-elastica">Cama Elástica</a><a class="chip" href="#cama-elastica-coberta" data-s="cama-elastica-coberta">Cama Coberta</a><a class="chip" href="#piscina-bolinhas" data-s="piscina-bolinhas">Piscina de Bolinhas</a><a class="chip" href="#area-baby" data-s="area-baby">Área Baby</a></nav>
+</header>
+<main id="catalogo">
+<section class="sec capa" id="capa" data-chip=""><figure class="pg"><img src="img/page-01.jpg" width="1400" height="2489" alt="Catálogo Thamy Festas, capa, página 1" loading="eager" decoding="async" data-zoom></figure></section>
+<section class="sec" id="mini-inflaveis" data-chip="mini-inflaveis"><h2>Mini Infláveis</h2><figure class="pg"><img src="img/page-03.jpg" width="1400" height="2489" alt="Catálogo Thamy Festas, Mini Infláveis, página 3" loading="lazy" decoding="async" data-zoom></figure></section>
+<section class="sec" id="tobogas" data-chip="tobogas"><h2>Tobogãs</h2><figure class="pg"><img src="img/page-04.jpg" width="1400" height="2489" alt="Catálogo Thamy Festas, Tobogãs, página 4" loading="lazy" decoding="async" data-zoom></figure><figure class="pg"><img src="img/page-06.jpg" width="1400" height="2489" alt="Catálogo Thamy Festas, Tobogãs, página 6" loading="lazy" decoding="async" data-zoom></figure></section>
+<section class="sec" id="tobogas-com-piscina-de-bolinhas" data-chip="tobogas-com-piscina-de-bolinhas"><span id="tobogas-piscina" class="alias"></span><span id="tobogas-piscina-bolinhas" class="alias"></span><h2>Tobogãs com Piscina de Bolinhas</h2><figure class="pg"><img src="img/page-07.jpg" width="1400" height="2489" alt="Catálogo Thamy Festas, Tobogãs com Piscina de Bolinhas, página 7" loading="lazy" decoding="async" data-zoom></figure></section>
+<section class="sec" id="castelos" data-chip="castelos"><span id="castelos-inflaveis" class="alias"></span><h2>Castelos Infláveis</h2><figure class="pg"><img src="img/page-05.jpg" width="1400" height="2489" alt="Catálogo Thamy Festas, Castelos Infláveis, página 5" loading="lazy" decoding="async" data-zoom></figure></section>
+<section class="sec" id="meninas" data-chip="meninas"><span id="para-as-meninas" class="alias"></span><h2>Para as Meninas</h2><figure class="pg"><img src="img/page-08.jpg" width="1400" height="2489" alt="Catálogo Thamy Festas, Para as Meninas, página 8" loading="lazy" decoding="async" data-zoom></figure><figure class="pg"><img src="img/page-09.jpg" width="1400" height="2489" alt="Catálogo Thamy Festas, Para as Meninas, página 9" loading="lazy" decoding="async" data-zoom></figure><figure class="pg"><img src="img/page-10.jpg" width="1400" height="2489" alt="Catálogo Thamy Festas, Para as Meninas, página 10" loading="lazy" decoding="async" data-zoom></figure></section>
+<section class="sec" id="personalizado-mickey" data-chip="personalizado-mickey"><span id="personalizados-mickey-mouse" class="alias"></span><h2>Personalizado · Mickey Mouse</h2><figure class="pg"><img src="img/page-11.jpg" width="1400" height="2489" alt="Catálogo Thamy Festas, Personalizado · Mickey Mouse, página 11" loading="lazy" decoding="async" data-zoom></figure></section>
+<section class="sec" id="personalizado-patrulha" data-chip="personalizado-patrulha"><span id="personalizados-patrulha-canina" class="alias"></span><h2>Personalizado · Patrulha Canina</h2><figure class="pg"><img src="img/page-12.jpg" width="1400" height="2489" alt="Catálogo Thamy Festas, Personalizado · Patrulha Canina, página 12" loading="lazy" decoding="async" data-zoom></figure></section>
+<section class="sec" id="personalizado-dino" data-chip="personalizado-dino"><span id="personalizados-dino" class="alias"></span><h2>Personalizado · Dino</h2><figure class="pg"><img src="img/page-13.jpg" width="1400" height="2489" alt="Catálogo Thamy Festas, Personalizado · Dino, página 13" loading="lazy" decoding="async" data-zoom></figure></section>
+<section class="sec" id="personalizado-aranha" data-chip="personalizado-aranha"><span id="personalizados-homem-aranha" class="alias"></span><h2>Personalizado · Homem-Aranha</h2><figure class="pg"><img src="img/page-14.jpg" width="1400" height="2489" alt="Catálogo Thamy Festas, Personalizado · Homem-Aranha, página 14" loading="lazy" decoding="async" data-zoom></figure></section>
+<section class="sec" id="personalizado-safari" data-chip="personalizado-safari"><span id="personalizados-safari" class="alias"></span><h2>Personalizado · Safari</h2><figure class="pg"><img src="img/page-15.jpg" width="1400" height="2489" alt="Catálogo Thamy Festas, Personalizado · Safari, página 15" loading="lazy" decoding="async" data-zoom></figure></section>
+<section class="sec" id="personalizado-pirata" data-chip="personalizado-pirata"><span id="personalizado-fundo-do-mar" class="alias"></span><span id="personalizados-fundo-do-mar" class="alias"></span><h2>Personalizado · Fundo do Mar</h2><figure class="pg"><img src="img/page-16.jpg" width="1400" height="2489" alt="Catálogo Thamy Festas, Personalizado · Fundo do Mar, página 16" loading="lazy" decoding="async" data-zoom></figure></section>
+<section class="sec" id="personalizado-carros" data-chip="personalizado-carros"><span id="personalizado-sonic" class="alias"></span><span id="personalizados-carros" class="alias"></span><span id="personalizados-sonic" class="alias"></span><h2>Personalizado · Carros e Sonic</h2><figure class="pg"><img src="img/page-17.jpg" width="1400" height="2489" alt="Catálogo Thamy Festas, Personalizado · Carros e Sonic, página 17" loading="lazy" decoding="async" data-zoom></figure></section>
+<section class="sec" id="personalizado-batman" data-chip="personalizado-batman"><span id="personalizados-batman" class="alias"></span><h2>Personalizado · Batman</h2><figure class="pg"><img src="img/page-18.jpg" width="1400" height="2489" alt="Catálogo Thamy Festas, Personalizado · Batman, página 18" loading="lazy" decoding="async" data-zoom></figure></section>
+<section class="sec" id="personalizado-circo" data-chip="personalizado-circo"><span id="personalizado-toy-story" class="alias"></span><span id="personalizados-circo" class="alias"></span><span id="personalizados-toy-story" class="alias"></span><h2>Personalizado · Circo e Toy Story</h2><figure class="pg"><img src="img/page-19.jpg" width="1400" height="2489" alt="Catálogo Thamy Festas, Personalizado · Circo e Toy Story, página 19" loading="lazy" decoding="async" data-zoom></figure></section>
+<section class="sec" id="personalizado-fazenda" data-chip="personalizado-fazenda"><span id="personalizado-tigre" class="alias"></span><span id="personalizados-fazendinha" class="alias"></span><span id="personalizados-tigre" class="alias"></span><h2>Personalizado · Fazendinha e Tigre</h2><figure class="pg"><img src="img/page-20.jpg" width="1400" height="2489" alt="Catálogo Thamy Festas, Personalizado · Fazendinha e Tigre, página 20" loading="lazy" decoding="async" data-zoom></figure></section>
+<section class="sec" id="multi-atividades" data-chip="multi-atividades"><h2>Multi Atividades</h2><figure class="pg"><img src="img/page-21.jpg" width="1400" height="2489" alt="Catálogo Thamy Festas, Multi Atividades, página 21" loading="lazy" decoding="async" data-zoom></figure></section>
+<section class="sec" id="circuito" data-chip="circuito"><span id="circuitos-inflaveis" class="alias"></span><h2>Circuitos Infláveis</h2><figure class="pg"><img src="img/page-22.jpg" width="1400" height="2489" alt="Catálogo Thamy Festas, Circuitos Infláveis, página 22" loading="lazy" decoding="async" data-zoom></figure></section>
+<section class="sec" id="mecanicos" data-chip="mecanicos"><span id="brinquedos-mecanicos" class="alias"></span><h2>Brinquedos Mecânicos</h2><figure class="pg"><img src="img/page-23.jpg" width="1400" height="2489" alt="Catálogo Thamy Festas, Brinquedos Mecânicos, página 23" loading="lazy" decoding="async" data-zoom></figure><figure class="pg"><img src="img/page-24.jpg" width="1400" height="2489" alt="Catálogo Thamy Festas, Brinquedos Mecânicos, página 24" loading="lazy" decoding="async" data-zoom></figure></section>
+<section class="sec" id="esportivos" data-chip="esportivos"><span id="brinquedos-esportivos" class="alias"></span><h2>Brinquedos Esportivos</h2><figure class="pg"><img src="img/page-25.jpg" width="1400" height="2489" alt="Catálogo Thamy Festas, Brinquedos Esportivos, página 25" loading="lazy" decoding="async" data-zoom></figure><figure class="pg"><img src="img/page-26.jpg" width="1400" height="2489" alt="Catálogo Thamy Festas, Brinquedos Esportivos, página 26" loading="lazy" decoding="async" data-zoom></figure></section>
+<section class="sec" id="aquaticos" data-chip="aquaticos"><span id="brinquedos-aquaticos" class="alias"></span><h2>Brinquedos Aquáticos</h2><figure class="pg"><img src="img/page-27.jpg" width="1400" height="2489" alt="Catálogo Thamy Festas, Brinquedos Aquáticos, página 27" loading="lazy" decoding="async" data-zoom></figure><figure class="pg"><img src="img/page-28.jpg" width="1400" height="2489" alt="Catálogo Thamy Festas, Brinquedos Aquáticos, página 28" loading="lazy" decoding="async" data-zoom></figure></section>
+<section class="sec" id="futebol-sabao" data-chip="futebol-sabao"><span id="futebol-de-sabao" class="alias"></span><h2>Futebol de Sabão</h2><figure class="pg"><img src="img/page-29.jpg" width="1400" height="2489" alt="Catálogo Thamy Festas, Futebol de Sabão, página 29" loading="lazy" decoding="async" data-zoom></figure></section>
+<section class="sec" id="exclusivos" data-chip="exclusivos"><span id="brinquedos-de-luxo" class="alias"></span><span id="luxo" class="alias"></span><h2>Brinquedos de Luxo</h2><figure class="pg"><img src="img/page-30.jpg" width="1400" height="2489" alt="Catálogo Thamy Festas, Brinquedos de Luxo, página 30" loading="lazy" decoding="async" data-zoom></figure></section>
+<section class="sec" id="jogos-mesa" data-chip="jogos-mesa"><span id="mesa-de-jogos" class="alias"></span><h2>Mesa de Jogos</h2><figure class="pg"><img src="img/page-31.jpg" width="1400" height="2489" alt="Catálogo Thamy Festas, Mesa de Jogos, página 31" loading="lazy" decoding="async" data-zoom></figure></section>
+<section class="sec" id="cama-elastica" data-chip="cama-elastica"><h2>Cama Elástica</h2><figure class="pg"><img src="img/page-32.jpg" width="1400" height="2489" alt="Catálogo Thamy Festas, Cama Elástica, página 32" loading="lazy" decoding="async" data-zoom></figure></section>
+<section class="sec" id="cama-elastica-coberta" data-chip="cama-elastica-coberta"><h2>Cama Elástica Coberta</h2><figure class="pg"><img src="img/page-33.jpg" width="1400" height="2489" alt="Catálogo Thamy Festas, Cama Elástica Coberta, página 33" loading="lazy" decoding="async" data-zoom></figure></section>
+<section class="sec" id="piscina-bolinhas" data-chip="piscina-bolinhas"><span id="piscina-de-bolinha" class="alias"></span><h2>Piscina de Bolinhas</h2><figure class="pg"><img src="img/page-34.jpg" width="1400" height="2489" alt="Catálogo Thamy Festas, Piscina de Bolinhas, página 34" loading="lazy" decoding="async" data-zoom></figure></section>
+<section class="sec" id="area-baby" data-chip="area-baby"><h2>Área Baby</h2><figure class="pg"><img src="img/page-35.jpg" width="1400" height="2489" alt="Catálogo Thamy Festas, Área Baby, página 35" loading="lazy" decoding="async" data-zoom></figure></section>
+<section class="sec inst" id="institucional"><figure class="pg"><img src="img/page-36.jpg" width="1400" height="2489" alt="Catálogo Thamy Festas, 5 motivos para alugar com a Thamy, página 36" loading="lazy" decoding="async" data-zoom></figure><figure class="pg"><img src="img/page-37.jpg" width="1400" height="2489" alt="Catálogo Thamy Festas, atenção e supervisão constante, página 37" loading="lazy" decoding="async" data-zoom></figure></section>
+</main>
+<footer id="rodape">
+  <a href="https://wa.me/554184483455" target="_blank" rel="noopener">Falar com a Thamy no WhatsApp</a>
+</footer>
+<div id="zoom" role="dialog" aria-modal="true" aria-label="Página ampliada"><img alt="" id="zoom-img"></div>
+<button id="fechar" type="button" aria-label="Fechar">×</button>
+<div id="dica">Toque na página para ampliar · pinça também funciona</div>
+<script>
+(function () {
+  var topo = document.getElementById('topo');
+  var chipsEl = document.getElementById('chips');
+  var secs = [].slice.call(document.querySelectorAll('.sec'));
+  var chips = [].slice.call(document.querySelectorAll('.chip'));
+
+  function setTopoH() { document.documentElement.style.setProperty('--topo-h', topo.offsetHeight + 'px'); }
+  setTopoH();
+  window.addEventListener('resize', setTopoH);
+
+  function find(id) {
+    if (!id || !/^[a-z0-9-]+$/i.test(id)) return null;
+    return document.getElementById(id);
+  }
+  function irPara(el, suave) {
+    var y = el.getBoundingClientRect().top + window.pageYOffset - topo.offsetHeight;
+    window.scrollTo(0, Math.max(0, Math.round(y)));
+  }
+
+  // clique nos chips
+  chips.forEach(function (c) {
+    c.addEventListener('click', function (ev) {
+      ev.preventDefault();
+      var el = find(c.dataset.s);
+      if (el) { irPara(el); history.replaceState(null, '', '#' + c.dataset.s); }
+    });
+  });
+
+  // chip da secao visivel
+  var tick = false;
+  function marcar() {
+    tick = false;
+    var linha = topo.offsetHeight + 8, atual = null;
+    for (var i = 0; i < secs.length; i++) {
+      if (secs[i].getBoundingClientRect().top <= linha) atual = secs[i]; else break;
+    }
+    var id = atual ? atual.dataset.chip : '';
+    chips.forEach(function (c) {
+      var on = c.dataset.s === id;
+      if (on !== c.classList.contains('ativo')) {
+        c.classList.toggle('ativo', on);
+        if (on) {
+          var alvo = c.offsetLeft - (chipsEl.clientWidth - c.offsetWidth) / 2;
+          chipsEl.scrollLeft = Math.max(0, alvo);
+        }
+      }
+    });
+  }
+  window.addEventListener('scroll', function () { if (!tick) { tick = true; requestAnimationFrame(marcar); } }, { passive: true });
+
+  // abrir direto na secao: ?s=<ancora> ou #<ancora>
+  var params = new URLSearchParams(location.search);
+  var id = (params.get('s') || (location.hash || '').replace(/^#/, '') || '').trim();
+  var alvo = find(id);
+  if (alvo) {
+    var sec = alvo.closest('.sec') || alvo;
+    var im = sec.querySelector('img');
+    if (im) im.loading = 'eager';
+    var go = function () { irPara(alvo); marcar(); };
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    go();
+    window.addEventListener('load', go);
+    [100, 400, 1000].forEach(function (ms) { setTimeout(go, ms); });
+  } else { marcar(); }
+
+  // ampliar pagina
+  var zoom = document.getElementById('zoom'), zimg = document.getElementById('zoom-img');
+  var fechar = document.getElementById('fechar'), ultimo = null;
+  function abrir(img) {
+    ultimo = img;
+    zimg.src = img.currentSrc || img.src; zimg.alt = img.alt;
+    zoom.classList.remove('grande'); zoom.classList.add('aberto'); zoom.scrollTop = 0; zoom.scrollLeft = 0;
+    document.body.style.overflow = 'hidden'; fechar.focus();
+  }
+  function fecharZoom() {
+    zoom.classList.remove('aberto'); document.body.style.overflow = '';
+    if (ultimo) ultimo.focus({ preventScroll: true });
+  }
+  document.querySelectorAll('[data-zoom]').forEach(function (img) {
+    img.tabIndex = 0;
+    img.addEventListener('click', function () { abrir(img); });
+    img.addEventListener('keydown', function (e) { if (e.key === 'Enter') abrir(img); });
+  });
+  zimg.addEventListener('click', function () {
+    var g = zoom.classList.toggle('grande');
+    if (g) { zoom.scrollLeft = (zoom.scrollWidth - zoom.clientWidth) / 2; }
+  });
+  fechar.addEventListener('click', fecharZoom);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && zoom.classList.contains('aberto')) fecharZoom(); });
+})();
+</script>
+</body>
+</html>
